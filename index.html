@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS Gasal IPAS Kelas 4 MI - LP Ma'arif NU Kab. Kudus (2026/2027)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            maarif: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Gaya cetak (Print) agar rapi saat mencetak naskah soal maupun hasil ujian */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+      .shadow-lg, .shadow-md, .shadow-sm, .shadow-xl {
+        box-shadow: none !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER RESMI ASAS GASAL LP MA'ARIF NU KABUPATEN KUDUS                 -->
+  <!-- ===================================================================== -->
+  <header class="bg-gradient-to-r from-maarif-900 via-maarif-800 to-emerald-700 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Identitas Lembaga & Ujian -->
+        <div class="flex items-center gap-3">
+          <!-- Lambang / Ikon Bintang Sembilan & Bola Dunia Gaya Ma'arif NU -->
+          <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-8 h-8 text-amber-300" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="34" r="16" stroke="currentColor" stroke-width="2.5" />
+              <ellipse cx="32" cy="34" rx="8" ry="16" stroke="currentColor" stroke-width="2" />
+              <line x1="16" y1="34" x2="48" y2="34" stroke="currentColor" stroke-width="2" />
+              <polygon points="32,4 34.5,10 41,10 35.8,13.8 37.8,20 32,16.2 26.2,20 28.2,13.8 23,10 29.5,10" fill="#FDE047" />
+              <circle cx="17" cy="14" r="2.2" fill="#FDE047" />
+              <circle cx="47" cy="14" r="2.2" fill="#FDE047" />
+              <circle cx="11" cy="24" r="2" fill="#FDE047" />
+              <circle cx="53" cy="24" r="2" fill="#FDE047" />
+              <circle cx="14" cy="48" r="2" fill="#FDE047" />
+              <circle cx="50" cy="48" r="2" fill="#FDE047" />
+              <circle cx="24" cy="55" r="2" fill="#FDE047" />
+              <circle cx="40" cy="55" r="2" fill="#FDE047" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-maarif-950 rounded-md">
+                LP Ma'arif NU Kab. Kudus
+              </span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold bg-white/15 text-emerald-100 rounded-md">
+                Kurikulum Merdeka
+              </span>
+            </div>
+            <h1 class="font-display text-sm sm:text-base md:text-lg font-extrabold tracking-tight leading-snug mt-0.5">
+              ASESMEN SUMATIF AKHIR SEMESTER GASAL &bull; TA 2026/2027
+            </h1>
+            <p class="text-xs text-emerald-100 font-medium">
+              Madrasah Ibtidaiyah (MI) &bull; Mata Pelajaran: <strong class="text-white">IPAS Kelas IV (Empat)</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Kontrol Mode & Timer -->
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 no-print">
+          <!-- Timer Ujian (Aktif saat ujian berjalan) -->
+          <div id="timerBox" class="hidden items-center gap-2 bg-maarif-950/70 border border-emerald-400/30 px-3.5 py-2 rounded-xl">
+            <svg class="w-4 h-4 text-amber-300 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-emerald-200 leading-none">Sisa Waktu</div>
+              <div id="timerDisplay" class="font-mono text-base font-extrabold text-amber-300 leading-tight">01:30:00</div>
+            </div>
+          </div>
+
+          <!-- Tombol Mode Guru / Kunci & Kisi-Kisi -->
+          <button
+            id="btnTeacherMode"
+            onclick="toggleTeacherModal()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            title="Buka Kunci Jawaban, Pemetaan Kisi-Kisi, dan Cetak Soal"
+          >
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            <span>Mode Guru &amp; Kisi-Kisi</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFIKASI TOAST CUSTOM (PENGGANTI ALERT)                             -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA APLIKASI                                                 -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- 1. LAYAR AWAL: IDENTITAS SISWA & PETUNJUK PENGERJAAN -->
+    <section id="screenStart" class="max-w-3xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+        <!-- Banner Atas -->
+        <div class="bg-gradient-to-br from-maarif-50 via-emerald-50 to-teal-50 border-b border-emerald-100 p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-maarif-600 text-white mb-2">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Naskah Soal Digital Siap Ujian
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Ilmu Pengetahuan Alam dan Sosial (IPAS)
+              </h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Kelas IV (Empat) &bull; Semester Gasal Tahun Ajaran 2026/2027
+              </p>
+            </div>
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <div class="bg-white px-4 py-2.5 rounded-2xl border border-emerald-200 text-center shadow-sm">
+                <div class="text-[11px] font-semibold text-slate-500 uppercase">Jumlah Soal</div>
+                <div class="text-lg font-extrabold text-maarif-700">50 Butir</div>
+              </div>
+              <div class="bg-white px-4 py-2.5 rounded-2xl border border-emerald-200 text-center shadow-sm">
+                <div class="text-[11px] font-semibold text-slate-500 uppercase">Alokasi Waktu</div>
+                <div class="text-lg font-extrabold text-amber-600">90 Menit</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Komposisi Soal -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6">
+            <div class="bg-white/90 rounded-2xl p-3 border border-emerald-100">
+              <div class="text-xs font-bold text-maarif-700">Bagian I: PG</div>
+              <div class="text-sm font-extrabold text-slate-800 mt-0.5">30 Soal</div>
+              <div class="text-[11px] text-slate-500">Nomor 1 &ndash; 30 (30 Poin)</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-3 border border-emerald-100">
+              <div class="text-xs font-bold text-teal-700">Bagian II: PGK</div>
+              <div class="text-sm font-extrabold text-slate-800 mt-0.5">5 Soal</div>
+              <div class="text-[11px] text-slate-500">Nomor 31 &ndash; 35 (10 Poin)</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-3 border border-emerald-100">
+              <div class="text-xs font-bold text-sky-700">Bagian III: Isian</div>
+              <div class="text-sm font-extrabold text-slate-800 mt-0.5">10 Soal</div>
+              <div class="text-[11px] text-slate-500">Nomor 36 &ndash; 45 (20 Poin)</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-3 border border-emerald-100">
+              <div class="text-xs font-bold text-amber-700">Bagian IV: Uraian</div>
+              <div class="text-sm font-extrabold text-slate-800 mt-0.5">5 Soal</div>
+              <div class="text-[11px] text-slate-500">Nomor 46 &ndash; 50 (40 Poin)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Identitas Peserta Didik -->
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+            <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <div class="text-xs sm:text-sm text-amber-900 space-y-1">
+              <p class="font-bold">Petunjuk Pengerjaan:</p>
+              <ul class="list-disc list-inside space-y-0.5 text-amber-800">
+                <li>Berdoalah terlebih dahulu sebelum mulai mengerjakan soal.</li>
+                <li>Isilah identitas diri (Nama Lengkap, Kelas, dan Nomor Absen) dengan benar.</li>
+                <li>Pada <strong>Pilihan Ganda Kompleks (No. 31&ndash;35)</strong>, pilihlah <strong>lebih dari satu jawaban</strong> yang benar.</li>
+                <li>Jawaban tersimpan otomatis di perangkat sehingga aman apabila halaman dimuat ulang.</li>
+              </ul>
+            </div>
+          </div>
+
+          <form id="formIdentity" onsubmit="startExam(event)" class="space-y-4">
+            <div>
+              <label for="studentName" class="block text-sm font-bold text-slate-700 mb-1.5">
+                Nama Lengkap Peserta Didik <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="studentName"
+                required
+                placeholder="Contoh: Ahmad Zaki Maulana"
+                class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-maarif-600 focus:ring-4 focus:ring-maarif-500/15 outline-none text-sm font-medium transition"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="studentClass" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  Kelas <span class="text-rose-500">*</span>
+                </label>
+                <select
+                  id="studentClass"
+                  required
+                  class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-maarif-600 focus:ring-4 focus:ring-maarif-500/15 outline-none text-sm font-medium bg-white transition"
+                >
+                  <option value="">-- Pilih Kelas --</option>
+                  <option value="IV-A">Kelas IV-A</option>
+                  <option value="IV-B">Kelas IV-B</option>
+                  <option value="IV-C">Kelas IV-C</option>
+                  <option value="IV-D">Kelas IV-D</option>
+                  <option value="IV (Umum)">Kelas IV (Umum)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="studentAbsen" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  Nomor Absen <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="studentAbsen"
+                  min="1"
+                  max="60"
+                  required
+                  placeholder="Contoh: 12"
+                  class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-maarif-600 focus:ring-4 focus:ring-maarif-500/15 outline-none text-sm font-medium transition"
+                />
+              </div>
+            </div>
+
+            <div id="resumeBanner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-emerald-900">
+                <span class="font-bold">Sesi Ujian Sebelumnya Ditemukan!</span>
+                <p id="resumeInfo" class="text-emerald-700 mt-0.5"></p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="resumeSavedExam()" class="px-4 py-2 rounded-xl bg-maarif-600 hover:bg-maarif-700 text-white text-xs font-bold transition cursor-pointer">
+                  Lanjutkan Sesi
+                </button>
+                <button type="button" onclick="clearSavedExam()" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold transition cursor-pointer">
+                  Hapus Sesi
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+              <button
+                type="submit"
+                class="w-full sm:flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-maarif-700 to-emerald-600 hover:from-maarif-800 hover:to-emerald-700 text-white font-display font-bold text-base shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <span>Mulai Mengerjakan Ujian</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LAYAR PENGERJAAN UJIAN INTERAKTIF -->
+    <section id="screenExam" class="hidden">
+      <!-- Bar Informasi Peserta & Filter Bagian -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-maarif-100 text-maarif-800 font-extrabold flex items-center justify-center text-sm" id="avatarInitials">
+            IV
+          </div>
+          <div>
+            <div class="text-sm font-extrabold text-slate-900" id="displayStudentName">Nama Siswa</div>
+            <div class="text-xs text-slate-500 font-medium">
+              Kelas: <span id="displayStudentClass" class="font-bold text-slate-700">-</span> &bull;
+              No. Absen: <span id="displayStudentAbsen" class="font-bold text-slate-700">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Filter Bagian Soal -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="setViewMode('single')" id="btnModeSingle" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-maarif-600 text-white transition cursor-pointer">
+            Per Nomor
+          </button>
+          <button onclick="setViewMode('all')" id="btnModeAll" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            Semua Soal (1-50)
+          </button>
+          <span class="h-4 w-px bg-slate-200 mx-1 hidden sm:inline-block"></span>
+          <button onclick="jumpToQuestion(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-maarif-800 hover:bg-emerald-100 transition cursor-pointer">
+            I. PG (1-30)
+          </button>
+          <button onclick="jumpToQuestion(31)" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 hover:bg-teal-100 transition cursor-pointer">
+            II. PGK (31-35)
+          </button>
+          <button onclick="jumpToQuestion(36)" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-800 hover:bg-sky-100 transition cursor-pointer">
+            III. Isian (36-45)
+          </button>
+          <button onclick="jumpToQuestion(46)" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 transition cursor-pointer">
+            IV. Uraian (46-50)
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Utama: Kolom Soal (Kiri) + Peta Navigasi Nomor (Kanan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Area Soal -->
+        <div class="lg:col-span-8 space-y-5">
+          <div id="questionContainer"></div>
+
+          <!-- Navigasi Bawah (Mode Per Nomor) -->
+          <div id="singleNavControls" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+            <button
+              id="btnPrev"
+              onclick="prevQuestion()"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M15 19l-7-7 7-7"></path>
+              </svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <button
+              id="btnDoubt"
+              onclick="toggleDoubtCurrent()"
+              class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+              </svg>
+              <span id="btnDoubtLabel">Ragu-Ragu</span>
+            </button>
+
+            <button
+              id="btnNext"
+              onclick="nextQuestion()"
+              class="px-4 py-2.5 rounded-xl bg-maarif-600 hover:bg-maarif-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <span>Selanjutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Peta Nomor Soal (1-50) -->
+        <aside class="lg:col-span-4 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-sm font-extrabold text-slate-900 uppercase tracking-wide">
+              Navigasi Nomor Soal
+            </h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-maarif-100 text-maarif-800" id="progressBadge">
+              0 / 50 Dijawab
+            </span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-maarif-600 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- Keterangan Warna -->
+          <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold text-slate-600 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-maarif-600 inline-block"></span> Dijawab
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> Kosong
+            </div>
+          </div>
+
+          <!-- Grid 50 Nomor -->
+          <div id="numberGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[340px] overflow-y-auto pr-1"></div>
+
+          <!-- Tombol Selesai Ujian -->
+          <div class="mt-5 pt-4 border-t border-slate-100">
+            <button
+              onclick="openSubmitConfirmModal()"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-display font-extrabold text-sm shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Kumpulkan &amp; Lihat Nilai</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. LAYAR HASIL & PEMBAHASAN UJIAN -->
+    <section id="screenResult" class="hidden space-y-6">
+      <!-- Kartu Rekap Nilai Utama -->
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-maarif-900 via-maarif-800 to-emerald-700 text-white p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-bold uppercase tracking-wider mb-2">
+                Laporan Hasil Asesmen Sumatif Akhir Semester
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold" id="resStudentName">-</h2>
+              <p class="text-sm text-emerald-100 mt-1">
+                Kelas: <strong id="resStudentClass" class="text-white">-</strong> &bull;
+                No. Absen: <strong id="resStudentAbsen" class="text-white">-</strong> &bull;
+                Waktu Selesai: <strong id="resFinishTime" class="text-white">-</strong>
+              </p>
+            </div>
+
+            <!-- Skor Akhir -->
+            <div class="flex items-center gap-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 shrink-0">
+              <div class="text-center">
+                <div class="text-xs uppercase tracking-wider text-emerald-200 font-bold">Nilai Akhir</div>
+                <div class="font-display text-4xl sm:text-5xl font-extrabold text-amber-300 mt-0.5" id="resTotalScore">0</div>
+                <div class="text-[11px] text-emerald-100 mt-0.5">Skala Maksimal 100</div>
+              </div>
+              <div class="h-14 w-px bg-white/20"></div>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-emerald-200 font-bold">Predikat</div>
+                <div id="resPredicateBadge" class="mt-1 inline-block px-3 py-1 rounded-xl bg-amber-400 text-maarif-950 font-extrabold text-sm">
+                  -
+                </div>
+                <div id="resSummaryCount" class="text-xs text-emerald-100 mt-1.5">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rincian Skor Per Bagian -->
+        <div class="p-6 sm:p-8">
+          <h3 class="font-display text-base font-extrabold text-slate-900 mb-4">Rincian Perolehan Skor Per Bagian Soal</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-maarif-800 uppercase">I. Pilihan Ganda</span>
+                <span class="text-xs font-semibold text-slate-500">No. 1&ndash;30</span>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="text-2xl font-extrabold text-maarif-700" id="scorePG">0</span>
+                <span class="text-xs font-bold text-slate-500">/ 30 Poin</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1" id="detailPG">0 benar dari 30 soal</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-teal-800 uppercase">II. PG Kompleks</span>
+                <span class="text-xs font-semibold text-slate-500">No. 31&ndash;35</span>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="text-2xl font-extrabold text-teal-700" id="scorePGK">0</span>
+                <span class="text-xs font-bold text-slate-500">/ 10 Poin</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1" id="detailPGK">Skor proporsional pilihan</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-sky-800 uppercase">III. Isian Singkat</span>
+                <span class="text-xs font-semibold text-slate-500">No. 36&ndash;45</span>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="text-2xl font-extrabold text-sky-700" id="scoreIsian">0</span>
+                <span class="text-xs font-bold text-slate-500">/ 20 Poin</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1" id="detailIsian">0 benar dari 10 soal</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-800 uppercase">IV. Uraian</span>
+                <span class="text-xs font-semibold text-slate-500">No. 46&ndash;50</span>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="text-2xl font-extrabold text-amber-700" id="scoreUraian">0</span>
+                <span class="text-xs font-bold text-slate-500">/ 40 Poin</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1">Otomatis + Koreksi Guru</div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Hasil -->
+          <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 no-print">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="downloadResultCSV()" class="px-4 py-2.5 rounded-xl bg-maarif-700 hover:bg-maarif-800 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>Unduh Rekap (CSV / Excel)</span>
+              </button>
+              <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                </svg>
+                <span>Cetak Laporan / PDF</span>
+              </button>
+            </div>
+
+            <button onclick="restartExam()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+              </svg>
+              <span>Ulangi Ujian Baru</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Pembahasan & Koreksi Uraian Per Nomor -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-slate-900">
+              Review Jawaban, Pembahasan &amp; Koreksi Guru
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Guru dapat menyesuaikan skor soal uraian (Nomor 46&ndash;50) secara langsung pada kotak koreksi manual.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 no-print">
+            <button onclick="filterReview('all')" id="revFilterAll" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-maarif-600 text-white cursor-pointer">Semua (50)</button>
+            <button onclick="filterReview('wrong')" id="revFilterWrong" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Perlu Perbaikan</button>
+            <button onclick="filterReview('uraian')" id="revFilterUraian" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Uraian (46-50)</button>
+          </div>
+        </div>
+
+        <div id="reviewContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KONFIRMASI KUMPULKAN UJIAN                                      -->
+  <!-- ===================================================================== -->
+  <div id="submitConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      <h3 class="font-display text-xl font-extrabold text-slate-900">Selesaikan Ujian Sekarang?</h3>
+      <p id="submitConfirmText" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button onclick="closeSubmitConfirmModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition cursor-pointer">
+          Periksa Lagi
+        </button>
+        <button onclick="finishExam()" class="px-5 py-2.5 rounded-xl bg-maarif-600 hover:bg-maarif-700 text-white text-sm font-bold shadow-md transition cursor-pointer">
+          Ya, Kumpulkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL MODE GURU: PEMETAAN KISI-KISI, KUNCI JAWABAN & CETAK NASKAH     -->
+  <!-- ===================================================================== -->
+  <div id="teacherModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-6xl mx-auto shadow-2xl border border-slate-200 overflow-hidden my-4">
+      <!-- Header Modal Guru -->
+      <div class="bg-gradient-to-r from-maarif-900 to-emerald-800 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-maarif-950 text-[11px] font-extrabold uppercase">
+            Panel Guru &amp; Evaluator
+          </span>
+          <h3 class="font-display text-xl font-extrabold mt-1">
+            Pemetaan Kisi-Kisi, Kunci Jawaban &amp; Naskah Cetak IPAS Kelas 4
+          </h3>
+          <p class="text-xs text-emerald-100">
+            Acuan: Kisi-Kisi ASAS Gasal LP Ma'arif NU Kab. Kudus TA 2026/2027 (50 Butir Soal)
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="printFullPaper()" class="px-4 py-2 rounded-xl bg-white text-maarif-900 hover:bg-emerald-50 text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
+            <span>Cetak Naskah Soal</span>
+          </button>
+          <button onclick="toggleTeacherModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer" title="Tutup">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Modal Guru -->
+      <div class="border-b border-slate-200 px-6 pt-3 flex flex-wrap gap-2 bg-slate-50 no-print">
+        <button onclick="switchTeacherTab('kisikisi')" id="tabKisiKisi" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-white text-maarif-800 border-t border-x border-slate-200 -mb-px cursor-pointer">
+          Tabel Kisi-Kisi &amp; Kunci Jawaban (50 Soal)
+        </button>
+        <button onclick="switchTeacherTab('naskah')" id="tabNaskah" class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 cursor-pointer">
+          Pratinjau Naskah Soal Lengkap
+        </button>
+      </div>
+
+      <!-- Konten Tab 1: Tabel Kisi-Kisi & Kunci -->
+      <div id="teacherContentKisiKisi" class="p-5 sm:p-6 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-maarif-800 text-white">
+              <th class="p-2.5 border border-maarif-700 text-center w-12">No</th>
+              <th class="p-2.5 border border-maarif-700 w-24">Bentuk</th>
+              <th class="p-2.5 border border-maarif-700 w-24">Elemen</th>
+              <th class="p-2.5 border border-maarif-700 w-36">Materi</th>
+              <th class="p-2.5 border border-maarif-700">Indikator Soal (Kisi-Kisi)</th>
+              <th class="p-2.5 border border-maarif-700 text-center w-16">Level</th>
+              <th class="p-2.5 border border-maarif-700 w-56">Kunci Jawaban</th>
+            </tr>
+          </thead>
+          <tbody id="kisiKisiTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+
+      <!-- Konten Tab 2: Pratinjau Naskah Cetak -->
+      <div id="teacherContentNaskah" class="hidden p-6 sm:p-8 space-y-6">
+        <div class="border-b-2 border-slate-900 pb-4 text-center">
+          <h4 class="font-display font-extrabold text-base sm:text-lg uppercase">
+            LEMBAGA PENDIDIKAN MA'ARIF NU KABUPATEN KUDUS
+          </h4>
+          <p class="font-bold text-sm">ASESMEN SUMATIF AKHIR SEMESTER GASAL TAHUN AJARAN 2026/2027</p>
+          <p class="text-xs text-slate-600 mt-1">Mata Pelajaran: IPAS &bull; Kelas: IV (Empat) &bull; Kurikulum Merdeka &bull; Waktu: 90 Menit</p>
+        </div>
+        <div id="printablePaperBody" class="space-y-4 text-sm"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>
+        &copy; 2026/2027 &bull; <strong>ASAS Gasal IPAS Kelas 4 MI</strong> &bull; LP Ma'arif NU Kabupaten Kudus
+      </p>
+      <p>Kurikulum Merdeka &bull; 50 Butir Soal (30 PG, 5 PGK, 10 Isian, 5 Uraian)</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT DATA 50 SOAL IPAS SESUAI KISI-KISI & LOGIKA APLIKASI           -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * BANK DATA 50 SOAL IPAS KELAS 4 SEMESTER GASAL TA 2026/2027
+     * Disusun 100% selaras dengan dokumen Kisi-Kisi LP Ma'arif NU Kabupaten Kudus
+     * Struktur:
+     * - Nomor 1 - 30 : Pilihan Ganda (PG)
+     * - Nomor 31 - 35: Pilihan Ganda Kompleks (PGK)
+     * - Nomor 36 - 45: Isian Singkat (ekuivalen Isian 1 - 10)
+     * - Nomor 46 - 50: Uraian (ekuivalen Uraian 1 - 5)
+     */
+    const QUESTIONS = [
+      // ==================== BAGIAN I: PILIHAN GANDA (1 - 30) ====================
+      {
+        num: 1,
+        kisiNum: "PG 1",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Perubahan energi di sekitar kita",
+        indikator: "Disajikan contoh alat elektronik, peserta didik menentukan jenis perubahan energi yang terjadi.",
+        level: "C1",
+        question: "Ibu merapikan pakaian seragam sekolah menggunakan setrika listrik agar licin dan rapi. Perubahan bentuk energi yang terjadi saat setrika listrik digunakan adalah ....",
+        options: [
+          "energi listrik menjadi energi gerak",
+          "energi listrik menjadi energi panas",
+          "energi panas menjadi energi listrik",
+          "energi kimia menjadi energi cahaya"
+        ],
+        answer: 1,
+        explanation: "Setrika listrik mengubah energi listrik dari stopkontak menjadi energi panas pada bagian alas logamnya sehingga pakaian menjadi licin."
+      },
+      {
+        num: 2,
+        kisiNum: "PG 2",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Perubahan energi di sekitar kita",
+        indikator: "Murid menganalisis urutan perubahan energi pada mainan bertenaga baterai.",
+        level: "C3",
+        question: "Rafi memasang dua buah baterai baru pada mainan mobil-mobilannya sehingga mobil tersebut dapat melaju kencang di lantai. Urutan perubahan energi yang terjadi pada mobil mainan tersebut adalah ....",
+        options: [
+          "energi listrik → energi kimia → energi gerak",
+          "energi gerak → energi listrik → energi kimia",
+          "energi kimia → energi listrik → energi gerak",
+          "energi panas → energi kimia → energi gerak"
+        ],
+        answer: 2,
+        explanation: "Baterai menyimpan energi kimia. Saat dipasang dan sakelar dinyalakan, energi kimia berubah menjadi energi listrik yang menggerakkan dinamo motor menjadi energi gerak."
+      },
+      {
+        num: 3,
+        kisiNum: "PG 3",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Perubahan energi di sekitar kita",
+        indikator: "Murid menganalisis urutan perubahan energi pada mainan bertenaga baterai.",
+        level: "C3",
+        question: "Saat listrik padam di malam hari, Aisyah menyalakan lampu senter yang menggunakan baterai untuk menerangi kamarnya. Urutan perubahan energi yang terjadi pada senter tersebut adalah ....",
+        options: [
+          "energi kimia → energi listrik → energi cahaya",
+          "energi cahaya → energi listrik → energi kimia",
+          "energi listrik → energi panas → energi bunyi",
+          "energi gerak → energi kimia → energi cahaya"
+        ],
+        answer: 0,
+        explanation: "Baterai menghasilkan energi listrik dari reaksi kimia di dalamnya, kemudian lampu LED senter mengubah energi listrik menjadi energi cahaya."
+      },
+      {
+        num: 4,
+        kisiNum: "PG 4",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Fotosintesis",
+        indikator: "Murid mengetahui perubahan energi.",
+        level: "C1",
+        question: "Tumbuhan hijau mampu membuat makanannya sendiri melalui proses fotosintesis. Pada peristiwa fotosintesis terjadi perubahan energi, yaitu ....",
+        options: [
+          "energi gerak menjadi energi panas",
+          "energi cahaya matahari menjadi energi kimia",
+          "energi kimia menjadi energi listrik",
+          "energi panas bumi menjadi energi bunyi"
+        ],
+        answer: 1,
+        explanation: "Dalam proses fotosintesis, tumbuhan menyerap energi cahaya matahari dan mengubahnya menjadi energi kimia yang tersimpan dalam bentuk karbohidrat (glukosa)."
+      },
+      {
+        num: 5,
+        kisiNum: "PG 5",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Fotosintesis / Pemanfaatan Energi",
+        indikator: "Murid menentukan alat yang mengubah energi cahaya menjadi listrik.",
+        level: "C3",
+        question: "Di atap gedung madrasah dipasang sebuah lempengan khusus berwarna biru kehitaman untuk menghasilkan listrik ramah lingkungan di siang hari. Alat yang dapat mengubah energi cahaya matahari langsung menjadi energi listrik tersebut adalah ....",
+        options: [
+          "turbin angin",
+          "generator uap",
+          "panel surya (sel surya)",
+          "dinamo sepeda"
+        ],
+        answer: 2,
+        explanation: "Panel surya (sel surya / fotovoltaik) adalah perangkat teknologi yang menangkap energi cahaya matahari dan mengubahnya menjadi energi listrik."
+      },
+      {
+        num: 6,
+        kisiNum: "PG 6",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Fotosintesis",
+        indikator: "Murid menyebutkan komponen utama yang dibutuhkan dalam proses fotosintesis.",
+        level: "C2",
+        question: "Perhatikan daftar berikut!\n(1) Cahaya matahari\n(2) Oksigen\n(3) Air (H₂O)\n(4) Karbon dioksida (CO₂)\n(5) Klorofil\nKomponen utama yang dibutuhkan tumbuhan untuk melakukan proses fotosintesis ditunjukkan oleh nomor ....",
+        options: [
+          "(1), (2), (3), dan (4)",
+          "(1), (3), (4), dan (5)",
+          "(2), (3), (4), dan (5)",
+          "(1), (2), (4), dan (5)"
+        ],
+        answer: 1,
+        explanation: "Bahan utama fotosintesis adalah cahaya matahari, air, karbon dioksida, dan klorofil. Sementara oksigen adalah zat hasil (produk) fotosintesis."
+      },
+      {
+        num: 7,
+        kisiNum: "PG 7",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Fotosintesis",
+        indikator: "Peserta didik menjelaskan fungsi zat hijau daun atau klorofil bagi tumbuhan.",
+        level: "C2",
+        question: "Sebagian besar daun tumbuhan berwarna hijau karena mengandung klorofil. Fungsi utama klorofil bagi tumbuhan dalam proses fotosintesis adalah ....",
+        options: [
+          "menyerap air dan mineral dari dalam tanah",
+          "menyerap energi cahaya matahari untuk proses fotosintesis",
+          "mengedarkan hasil makanan ke seluruh bagian batang",
+          "mengeluarkan uap air saat cuaca panas"
+        ],
+        answer: 1,
+        explanation: "Klorofil (zat hijau daun) berfungsi menangkap atau menyerap energi cahaya matahari sebagai sumber tenaga untuk memasak makanan pada daun."
+      },
+      {
+        num: 8,
+        kisiNum: "PG 8",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Fotosintesis",
+        indikator: "Peserta didik menyebutkan zat hasil dari proses fotosintesis yang bermanfaat bagi manusia.",
+        level: "C1",
+        question: "Selain menghasilkan karbohidrat (glukosa) sebagai cadangan makanan, proses fotosintesis pada tumbuhan juga melepaskan gas ke udara yang sangat dibutuhkan manusia dan hewan untuk bernapas, yaitu ....",
+        options: [
+          "karbon dioksida",
+          "nitrogen",
+          "oksigen",
+          "karbon monoksida"
+        ],
+        answer: 2,
+        explanation: "Proses fotosintesis menghasilkan glukosa (karbohidrat) dan gas oksigen (O₂) yang dikeluarkan melalui stomata untuk pernapasan makhluk hidup."
+      },
+      {
+        num: 9,
+        kisiNum: "PG 9",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Pemanfaatan perubahan energi",
+        indikator: "Murid menentukan urutan perubahan energi pada aliran air yang memutar turbin.",
+        level: "C4",
+        question: "Pada Pembangkit Listrik Tenaga Air (PLTA), air waduk yang berada di tempat tinggi dialirkan deras melewati terowongan untuk memutar baling-baling turbin yang terhubung ke generator. Urutan perubahan energi yang terjadi pada sistem PLTA adalah ....",
+        options: [
+          "energi listrik → energi gerak air → energi panas",
+          "energi potensial/gerak air → energi gerak turbin → energi listrik",
+          "energi kimia air → energi cahaya → energi listrik",
+          "energi panas air → energi bunyi turbin → energi listrik"
+        ],
+        answer: 1,
+        explanation: "Air yang mengalir deras memiliki energi potensial dan energi gerak (kinetik) yang memutar turbin (energi gerak), lalu generator mengubahnya menjadi energi listrik."
+      },
+      {
+        num: 10,
+        kisiNum: "PG 10",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Pemanfaatan perubahan energi",
+        indikator: "Murid mengetahui energi yang digunakan untuk listrik.",
+        level: "C1",
+        question: "Di daerah pegunungan yang memiliki banyak gunung berapi aktif, panas dari dalam perut bumi dimanfaatkan untuk memanaskan air hingga menghasilkan uap bertekanan tinggi guna memutar generator listrik. Pembangkit listrik tersebut memanfaatkan energi ....",
+        options: [
+          "panas bumi (geotermal)",
+          "gelombang laut",
+          "biogas kotoran ternak",
+          "cahaya bulan"
+        ],
+        answer: 0,
+        explanation: "Pembangkit Listrik Tenaga Panas Bumi (PLTP) memanfaatkan energi panas bumi (geotermal) untuk menghasilkan uap penggerak turbin generator."
+      },
+      {
+        num: 11,
+        kisiNum: "PG 11",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Gaya",
+        indikator: "Murid mampu mengidentifikasi jenis gaya yang bekerja saat sebuah benda ditarik menggunakan tali.",
+        level: "C1",
+        question: "Siswa kelas 4 mengadakan lomba tarik tambang di halaman madrasah. Jenis gaya utama yang bekerja saat para siswa menarik tali tambang sekuat tenaga adalah ....",
+        options: [
+          "gaya magnet",
+          "gaya gravitasi",
+          "gaya otot",
+          "gaya listrik"
+        ],
+        answer: 2,
+        explanation: "Gaya yang dihasilkan oleh tenaga otot manusia atau hewan saat menarik atau mendorong benda disebut gaya otot."
+      },
+      {
+        num: 12,
+        kisiNum: "PG 12",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Gaya",
+        indikator: "Murid mampu menganalisis pengaruh pemberian gaya terhadap perubahan gerak dan arah benda.",
+        level: "C4",
+        question: "Dalam pertandingan sepak bola, bola yang ditendang penyerang melaju lurus ke arah gawang, lalu penjaga gawang menepis bola tersebut sehingga bola memantul ke samping lapangan. Peristiwa tersebut membuktikan bahwa gaya dapat ....",
+        options: [
+          "mengubah wujud benda padat menjadi cair",
+          "mengubah arah gerak benda",
+          "menambah berat suatu benda",
+          "membuat benda diam tetap diam"
+        ],
+        answer: 1,
+        explanation: "Tepisan tangan penjaga gawang memberikan gaya yang mengubah arah lintasan bola yang semula menuju gawang menjadi berbelok ke samping."
+      },
+      {
+        num: 13,
+        kisiNum: "PG 13",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Gaya",
+        indikator: "Murid mampu memberikan contoh pemanfaatan gaya gesek dalam kehidupan sehari-hari.",
+        level: "C2",
+        question: "Saat musim hujan jalanan menjadi basah dan licin, namun sepeda motor tetap dapat berhenti dengan aman ketika tuas rem ditekan. Pemanfaatan gaya gesek pada peristiwa tersebut terjadi antara ....",
+        options: [
+          "stang motor dengan tangan pengendara",
+          "kampas rem dengan piringan cakram/tromol roda",
+          "kaca spion dengan udara di sekitarnya",
+          "lampu depan motor dengan cahaya matahari"
+        ],
+        answer: 1,
+        explanation: "Rem bekerja dengan memanfaatkan gaya gesek antara kampas rem dan piringan/tromol roda untuk memperlambat hingga menghentikan putaran roda."
+      },
+      {
+        num: 14,
+        kisiNum: "PG 14",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Gaya",
+        indikator: "Memberikan contoh pemanfaatan gaya gesek dalam kehidupan sehari-hari untuk membantu pekerjaan manusia.",
+        level: "C2",
+        question: "Perhatikan aktivitas berikut!\n1. Pak Tukang menghaluskan permukaan kayu menggunakan amplas.\n2. Ibu mengasah pisau dapur yang tumpul dengan batu asahan.\n3. Adik menghapus tulisan pensil yang salah menggunakan karet penghapus.\nKetiga kegiatan tersebut merupakan contoh pemanfaatan ....",
+        options: [
+          "gaya pegas untuk melontarkan benda",
+          "gaya magnet untuk menarik logam",
+          "gaya gesek yang membantu pekerjaan manusia",
+          "gaya gravitasi untuk menjatuhkan benda"
+        ],
+        answer: 2,
+        explanation: "Mengamplas kayu, mengasah pisau, dan menghapus tulisan pensil memanfaatkan gaya gesek agar permukaan benda terkikis/bersih sesuai kebutuhan."
+      },
+      {
+        num: 15,
+        kisiNum: "PG 15",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Bentuk gaya",
+        indikator: "Disajikan ilustrasi kegiatan di dapur, peserta didik mampu menganalisis pengaruh gaya terhadap benda berdasarkan aktivitas tersebut.",
+        level: "C4",
+        question: "Di dapur, Ibu menekan-nekan dan membentuk gumpalan adonan tepung yang semula bulat menjadi bentuk kue pastel yang cantik. Berdasarkan ilustrasi tersebut, pengaruh gaya terhadap benda adalah ....",
+        options: [
+          "gaya dapat mengubah bentuk benda",
+          "gaya dapat menghentikan benda bergerak",
+          "gaya dapat mempercepat gerak benda",
+          "gaya dapat mengubah warna benda"
+        ],
+        answer: 0,
+        explanation: "Tekanan tangan (gaya otot) pada adonan tepung yang plastis menyebabkan bentuk adonan berubah dari bulat menjadi bentuk kue pastel."
+      },
+      {
+        num: 16,
+        kisiNum: "PG 16",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Bentuk gaya",
+        indikator: "Murid memberikan contoh salah satu gaya.",
+        level: "C1",
+        question: "Buah mangga yang sudah matang terlepas dari tangkainya dan selalu jatuh ke arah tanah di bawahnya. Peristiwa tersebut terjadi karena adanya pengaruh ....",
+        options: [
+          "gaya pegas",
+          "gaya gravitasi bumi",
+          "gaya gesek udara",
+          "gaya magnet"
+        ],
+        answer: 1,
+        explanation: "Gaya gravitasi bumi adalah gaya tarik bumi yang menyebabkan semua benda di dekat permukaan bumi selalu jatuh menuju pusat bumi (ke bawah)."
+      },
+      {
+        num: 17,
+        kisiNum: "PG 17",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Bentuk gaya",
+        indikator: "Murid memberikan contoh salah satu gaya.",
+        level: "C1",
+        question: "Perhatikan pernyataan berikut:\n- Anak panah melesat jauh setelah tali busur ditarik dan dilepaskan.\n- Kasur pegas (spring bed) kembali ke bentuk semula setelah diduduki.\nKedua peristiwa tersebut menunjukkan pemanfaatan ....",
+        options: [
+          "gaya listrik statis",
+          "gaya pegas",
+          "gaya magnet",
+          "gaya gravitasi"
+        ],
+        answer: 1,
+        explanation: "Gaya pegas adalah gaya yang timbul akibat tarikan atau dorongan terhadap benda elastis (lentur) seperti karet busur, ketapel, dan per/pegas."
+      },
+      {
+        num: 18,
+        kisiNum: "PG 18",
+        type: "PG",
+        elemen: "Sains",
+        materi: "Bentuk gaya",
+        indikator: "Murid memahami salah satu gaya (kemagnetan).",
+        level: "C2",
+        question: "Fajar mendekatkan kutub Utara sebuah magnet batang dengan kutub Utara magnet batang lainnya. Peristiwa yang akan terjadi pada kedua magnet tersebut adalah ....",
+        options: [
+          "kedua magnet akan tarik-menarik dengan kuat",
+          "kedua magnet akan saling tolak-menolak",
+          "sifat kemagnetan keduanya langsung hilang",
+          "kedua magnet berubah menjadi benda nonmagnetis"
+        ],
+        answer: 1,
+        explanation: "Salah satu sifat utama magnet adalah kutub yang senama (Utara dengan Utara, atau Selatan dengan Selatan) akan tolak-menolak jika didekatkan."
+      },
+      {
+        num: 19,
+        kisiNum: "PG 19",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Mengenal peta",
+        indikator: "Murid mampu mengartikan peta.",
+        level: "C2",
+        question: "Dalam pelajaran IPAS, guru membentangkan gambar wilayah Kabupaten Kudus di papan tulis. Pengertian yang paling tepat mengenai peta adalah ....",
+        options: [
+          "tiruan bola bumi yang berbentuk bulat seperti bola",
+          "gambaran permukaan bumi pada bidang datar yang diperkecil dengan menggunakan skala tertentu",
+          "foto pemandangan gunung dan laut yang diambil dari pesawat terbang",
+          "buku kumpulan cerita sejarah dari berbagai daerah di Indonesia"
+        ],
+        answer: 1,
+        explanation: "Peta adalah gambaran sebagian atau seluruh permukaan bumi pada bidang datar yang diperkecil dengan menggunakan skala perbandingan tertentu."
+      },
+      {
+        num: 20,
+        kisiNum: "PG 20",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Mengenal peta",
+        indikator: "Peserta didik dapat menentukan istilah geografi yang dimaksud.",
+        level: "C1",
+        question: "Pada bagian pojok peta biasanya terdapat gambar tanda panah yang menunjukkan arah Utara, Selatan, Timur, dan Barat. Komponen peta yang berfungsi menunjukkan arah tersebut dinamakan ....",
+        options: [
+          "inset peta",
+          "orientasi (petunjuk arah mata angin)",
+          "garis astronomis",
+          "tahun pembuatan peta"
+        ],
+        answer: 1,
+        explanation: "Orientasi atau tanda petunjuk arah mata angin membantu pembaca peta mengetahui arah Utara, Selatan, Timur, dan Barat pada peta."
+      },
+      {
+        num: 21,
+        kisiNum: "PG 21",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Mengenal peta",
+        indikator: "Murid menentukan alasan mengapa legenda sangat penting dalam membaca sebuah peta.",
+        level: "C2",
+        question: "Mengapa komponen legenda sangat penting dicantumkan dalam sebuah peta?",
+        options: [
+          "Untuk menghias bagian tepi peta agar terlihat berwarna-warni",
+          "Karena memuat keterangan arti dari simbol-simbol yang digunakan pada peta",
+          "Untuk menentukan nama pembuat peta dan tahun penerbitannya",
+          "Karena menunjukkan letak garis lintang dan garis bujur suatu kota"
+        ],
+        answer: 1,
+        explanation: "Legenda berisi keterangan arti dari berbagai simbol (seperti simbol gunung, sungai, jalan raya, ibu kota) sehingga pembaca dapat memahami isi peta dengan benar."
+      },
+      {
+        num: 22,
+        kisiNum: "PG 22",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Bentang alam",
+        indikator: "Disajikan definisi ketinggian wilayah, siswa dapat menentukan nama bentang alam yang tepat.",
+        level: "C1",
+        question: "Wilayah daratan luas yang relatif datar dan terletak pada ketinggian lebih dari 500 meter di atas permukaan laut serta berudara sejuk disebut ....",
+        options: [
+          "dataran rendah",
+          "dataran tinggi",
+          "lembah",
+          "pesisir pantai"
+        ],
+        answer: 1,
+        explanation: "Dataran tinggi (plateau) adalah wilayah daratan yang terletak pada ketinggian di atas 500 mdpl, umumnya berudara sejuk dan cocok untuk perkebunan teh/sayuran."
+      },
+      {
+        num: 23,
+        kisiNum: "PG 23",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Bentang alam",
+        indikator: "Murid dapat menyimpulkan pengaruh lingkungan pantai terhadap pekerjaan masyarakat setempat.",
+        level: "C3",
+        question: "Pak Budi tinggal di daerah pesisir pantai utara Jawa yang berbatasan langsung dengan laut. Jenis mata pencaharian penduduk yang paling sesuai dengan kondisi bentang alam tempat tinggal Pak Budi adalah ....",
+        options: [
+          "pemetik daun teh dan petani stroberi",
+          "nelayan, petani garam, dan petambak ikan",
+          "penambang batu bara dan penebang kayu hutan",
+          "petani apel dan peternak sapi perah"
+        ],
+        answer: 1,
+        explanation: "Lingkungan pantai dan laut kaya akan sumber daya perikanan serta air laut sehingga masyarakatnya banyak bekerja sebagai nelayan, petani garam, dan petambak."
+      },
+      {
+        num: 24,
+        kisiNum: "PG 24",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Bentang alam",
+        indikator: "Murid dapat menganalisis tujuan penggunaan sistem terasering pada lahan pertanian di daerah miring.",
+        level: "C4",
+        question: "Para petani di lereng pegunungan sering membuat lahan pertanian bertingkat-tingkat seperti tangga yang disebut sistem terasering (sengkedan). Tujuan utama penerapan sistem terasering pada lahan miring adalah ....",
+        options: [
+          "mempermudah hewan ternak naik ke puncak gunung",
+          "mencegah terjadinya tanah longsor dan mengurangi pengikisan tanah (erosi) oleh air hujan",
+          "mempercepat aliran air hujan langsung turun ke sungai",
+          "mengubah tanah pegunungan menjadi kawasan perumahan"
+        ],
+        answer: 1,
+        explanation: "Terasering memperlambat aliran air hujan di lereng bukit/pegunungan sehingga air meresap ke tanah dan mencegah erosi maupun tanah longsor."
+      },
+      {
+        num: 25,
+        kisiNum: "PG 25",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Bagian-bagian bumi",
+        indikator: "Disajikan deskripsi singkat, murid dapat menentukan nama lapisan terluar bumi.",
+        level: "C1",
+        question: "Bumi tersusun atas beberapa lapisan mulai dari inti hingga permukaan. Lapisan batuan terluar bumi yang paling tipis dan menjadi tempat tinggal manusia, hewan, serta tumbuhan disebut ....",
+        options: [
+          "inti dalam bumi",
+          "mantel bumi",
+          "kerak bumi (litosfer)",
+          "inti luar bumi"
+        ],
+        answer: 2,
+        explanation: "Kerak bumi (litosfer) adalah lapisan paling luar dari struktur bumi yang padat, tipis, dan menjadi tempat hidup seluruh makhluk hidup di daratan maupun dasar laut."
+      },
+      {
+        num: 26,
+        kisiNum: "PG 26",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Bagian-bagian bumi",
+        indikator: "Murid dapat menyebutkan arti harfiah dari komponen penyusun litosfer.",
+        level: "C1",
+        question: "Kata 'litosfer' berasal dari bahasa Yunani, yaitu <em>lithos</em> dan <em>sphaira</em>. Arti harfiah dari kata <em>lithos</em> yang menjadi penyusun utama lapisan litosfer adalah ....",
+        options: [
+          "air",
+          "udara",
+          "batuan",
+          "api"
+        ],
+        answer: 2,
+        explanation: "Secara harfiah, lithos berarti batuan dan sphaira berarti lapisan/bulatan. Jadi litosfer adalah lapisan batuan yang menyusun kerak bumi."
+      },
+      {
+        num: 27,
+        kisiNum: "PG 27",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Bagian-bagian bumi",
+        indikator: "Murid memahami lapisan bumi.",
+        level: "C2",
+        question: "Sekitar 70% permukaan bumi tertutup oleh wilayah perairan seperti samudra, laut, sungai, danau, dan air tanah. Lapisan air yang menyelimuti permukaan bumi tersebut dinamakan ....",
+        options: [
+          "atmosfer",
+          "litosfer",
+          "hidrosfer",
+          "biosfer"
+        ],
+        answer: 2,
+        explanation: "Hidrosfer berasal dari kata 'hydro' (air) dan 'sphaira' (lapisan), yaitu seluruh lapisan air yang ada di permukaan maupun di bawah permukaan bumi."
+      },
+      {
+        num: 28,
+        kisiNum: "PG 28",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Musim dan iklim di Indonesia",
+        indikator: "Murid mengartikan definisi iklim.",
+        level: "C2",
+        question: "Pengertian yang paling tepat dari istilah iklim adalah ....",
+        options: [
+          "keadaan udara pada suatu tempat yang sempit dalam waktu beberapa jam saja",
+          "keadaan rata-rata cuaca pada suatu wilayah yang luas dalam jangka waktu yang lama (bertahun-tahun)",
+          "perubahan arah angin yang terjadi hanya pada malam hari",
+          "peristiwa turunnya titik-titik air dari awan ke permukaan bumi"
+        ],
+        answer: 1,
+        explanation: "Iklim adalah kondisi rata-rata cuaca berdasarkan waktu yang panjang (puluhan tahun) dan mencakup wilayah geografis yang luas."
+      },
+      {
+        num: 29,
+        kisiNum: "PG 29",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Musim dan iklim di Indonesia",
+        indikator: "Murid dapat menentukan bulan-bulan terjadinya musim hujan berdasarkan pergerakan angin muson barat.",
+        level: "C1",
+        question: "Angin muson barat yang bertiup dari Benua Asia menuju Benua Australia melewati Samudra Hindia membawa banyak uap air sehingga menyebabkan sebagian besar wilayah Indonesia mengalami musim hujan pada bulan ....",
+        options: [
+          "April hingga September",
+          "Oktober hingga Maret",
+          "Mei hingga Agustus",
+          "Juni hingga September"
+        ],
+        answer: 1,
+        explanation: "Angin muson barat bertiup sekitar bulan Oktober hingga Maret dan membawa banyak uap air, sehingga Indonesia mengalami musim hujan."
+      },
+      {
+        num: 30,
+        kisiNum: "PG 30",
+        type: "PG",
+        elemen: "Sosial",
+        materi: "Musim dan iklim di Indonesia",
+        indikator: "Murid dapat membedakan antara cuaca dan iklim berdasarkan cakupan wilayah dan durasi waktunya.",
+        level: "C2",
+        question: "Perbedaan mendasar antara cuaca dan iklim terletak pada cakupan wilayah dan durasi waktunya, yaitu ....",
+        options: [
+          "cuaca mencakup wilayah luas dan waktu lama, sedangkan iklim wilayah sempit dan waktu singkat",
+          "cuaca mencakup wilayah sempit dan waktu singkat, sedangkan iklim mencakup wilayah luas dan waktu lama",
+          "cuaca tidak dapat berubah-ubah, sedangkan iklim berubah setiap satu jam",
+          "cuaca hanya terjadi di lautan, sedangkan iklim hanya terjadi di pegunungan"
+        ],
+        answer: 1,
+        explanation: "Cuaca bersifat sementara dan lokal (wilayah sempit, waktu singkat seperti pagi cerah sore hujan), sedangkan iklim bersifat tetap dalam waktu lama dan wilayah luas."
+      },
+
+      // ==================== BAGIAN II: PILIHAN GANDA KOMPLEKS (31 - 35) ====================
+      {
+        num: 31,
+        kisiNum: "PGK 31",
+        type: "PGK",
+        elemen: "Sosial",
+        materi: "Efek rumah kaca",
+        indikator: "Murid dapat mengategorikan macam-macam gas rumah kaca.",
+        level: "C2",
+        question: "Gas rumah kaca adalah gas-gas di atmosfer yang mampu memerangkap panas matahari sehingga suhu bumi tetap hangat, namun jika berlebihan memicu pemanasan global. Pilihlah <strong>tiga (3)</strong> gas di bawah ini yang termasuk kelompok gas rumah kaca!",
+        options: [
+          "Karbon dioksida (CO₂)",
+          "Oksigen (O₂)",
+          "Gas Metana (CH₄)",
+          "Dinitrogen oksida (N₂O) dan uap air"
+        ],
+        answer: [0, 2, 3],
+        explanation: "Gas rumah kaca utama di atmosfer bumi meliputi Karbon dioksida (CO₂), Metana (CH₄), Dinitrogen oksida (N₂O), uap air, dan CFC. Oksigen bukan gas rumah kaca."
+      },
+      {
+        num: 32,
+        kisiNum: "PGK 32",
+        type: "PGK",
+        elemen: "Sosial",
+        materi: "Efek rumah kaca",
+        indikator: "Murid mampu menganalisis kegiatan yang dapat meningkatkan pemanasan global.",
+        level: "C4",
+        question: "Pemanasan global (<em>global warming</em>) mengakibatkan mencairnya es di kutub dan perubahan cuaca ekstrem. Berilah tanda centang pada <strong>tiga (3)</strong> kegiatan manusia berikut yang dapat mempercepat pemanasan global!",
+        options: [
+          "Penebangan hutan secara liar dan pembakaran lahan (deforestasi)",
+          "Menggunakan sepeda saat pergi ke sekolah yang dekat dari rumah",
+          "Penggunaan kendaraan bermotor berbahan bakar bensin dan solar secara berlebihan",
+          "Membakar sampah plastik di pekarangan rumah setiap hari"
+        ],
+        answer: [0, 2, 3],
+        explanation: "Deforestasi mengurangi penyerap CO₂, sedangkan kendaraan berbahan bakar fosil dan pembakaran sampah melepaskan gas rumah kaca yang meningkatkan suhu bumi."
+      },
+      {
+        num: 33,
+        kisiNum: "PGK 33",
+        type: "PGK",
+        elemen: "Sosial",
+        materi: "Efek rumah kaca",
+        indikator: "Murid mampu menganalisis kegiatan yang dapat meningkatkan pemanasan global.",
+        level: "C4",
+        question: "Perhatikan beberapa perilaku berikut ini! Manakah <strong>dua (2)</strong> tindakan yang menyebabkan meningkatnya konsentrasi gas rumah kaca dan kerusakan lapisan ozon?",
+        options: [
+          "Membiarkan lampu dan pendingin ruangan (AC) menyala terus-menerus saat ruangan kosong",
+          "Menanam pohon pelindung di halaman rumah dan tepi jalan",
+          "Asap limbah pabrik industri yang dibuang ke udara tanpa alat penyaring (filter)",
+          "Mematikan keran air dan peralatan elektronik setelah selesai dipakai"
+        ],
+        answer: [0, 2],
+        explanation: "Pemborosan listrik/AC (yang memakai refrigeran/CFC) dan asap pabrik tanpa filter meningkatkan emisi gas rumah kaca di atmosfer."
+      },
+      {
+        num: 34,
+        kisiNum: "PGK 34",
+        type: "PGK",
+        elemen: "Sosial",
+        materi: "Gas karbon di sekitarku",
+        indikator: "Murid mampu menentukan aktivitas manusia penyumbang emisi gas karbondioksida.",
+        level: "C3",
+        question: "Gas karbon dioksida (CO₂) dihasilkan dari proses pembakaran bahan bakar fosil maupun bahan organik. Pilihlah <strong>tiga (3)</strong> aktivitas manusia yang menyumbang emisi gas karbon dioksida ke udara!",
+        options: [
+          "Asap knalpot mobil, sepeda motor, dan truk di jalan raya",
+          "Pembangkit listrik yang menggunakan bahan bakar batu bara",
+          "Kegiatan menyiram tanaman di taman sekolah pada pagi hari",
+          "Pembakaran hutan untuk membuka lahan perkebunan baru"
+        ],
+        answer: [0, 1, 3],
+        explanation: "Pembakaran bensin/solar pada kendaraan, pembakaran batu bara pada PLTU, serta pembakaran hutan melepaskan emisi CO₂ dalam jumlah besar."
+      },
+      {
+        num: 35,
+        kisiNum: "PGK 35",
+        type: "PGK",
+        elemen: "Sosial",
+        materi: "Gas karbon di sekitarku",
+        indikator: "Murid mampu menyebutkan aktivitas mengurangi karbondioksida.",
+        level: "C1",
+        question: "Sebagai pelajar yang peduli lingkungan, kita dapat membantu mengurangi kadar gas karbon dioksida di udara. Pilihlah <strong>tiga (3)</strong> tindakan nyata yang dapat mengurangi gas karbon dioksida!",
+        options: [
+          "Melakukan penghijauan atau menanam pohon (reboisasi) di lingkungan sekitar",
+          "Berjalan kaki atau bersepeda saat bepergian dalam jarak dekat",
+          "Menggunakan angkutan umum bersama-sama daripada masing-masing memakai mobil pribadi",
+          "Membakar daun kering dan sampah plastik agar halaman cepat bersih"
+        ],
+        answer: [0, 1, 2],
+        explanation: "Menanam pohon membantu menyerap CO₂ untuk fotosintesis, sementara bersepeda, berjalan kaki, dan naik transportasi umum mengurangi asap kendaraan bermotor."
+      },
+
+      // ==================== BAGIAN III: ISIAN SINGKAT (36 - 45 / Isian 1 - 10) ====================
+      {
+        num: 36,
+        kisiNum: "Isian 1",
+        type: "ISIAN",
+        elemen: "Sains",
+        materi: "Perubahan energi di sekitar kita",
+        indikator: "Murid mengetahui perubahan energi.",
+        level: "C3",
+        question: "Pada saat kipas angin listrik dinyalakan untuk menyejukkan ruangan kelas, terjadi perubahan energi listrik menjadi energi ....",
+        answerKeywords: ["gerak", "energi gerak", "kinetik"],
+        displayAnswer: "gerak",
+        explanation: "Motor listrik pada kipas angin mengubah energi listrik menjadi energi gerak sehingga baling-baling berputar."
+      },
+      {
+        num: 37,
+        kisiNum: "Isian 2",
+        type: "ISIAN",
+        elemen: "Sains",
+        materi: "Pemanfaatan perubahan energi",
+        indikator: "Murid mengetahui istilah dari salah satu sumber energi.",
+        level: "C3",
+        question: "Sumber energi panas dan cahaya utama yang paling besar bagi seluruh kehidupan di bumi adalah ....",
+        answerKeywords: ["matahari", "energi matahari", "surya"],
+        displayAnswer: "matahari",
+        explanation: "Matahari adalah sumber energi terbesar di tata surya yang menyediakan energi panas dan cahaya bagi seluruh makhluk hidup di bumi."
+      },
+      {
+        num: 38,
+        kisiNum: "Isian 3",
+        type: "ISIAN",
+        elemen: "Sains",
+        materi: "Bentuk gaya",
+        indikator: "Murid memahami salah satu gaya.",
+        level: "C2",
+        question: "Gaya tarik bumi yang menyebabkan setiap benda yang dilempar ke atas akan selalu jatuh kembali ke tanah disebut gaya ....",
+        answerKeywords: ["gravitasi", "gravitasi bumi", "gaya gravitasi"],
+        displayAnswer: "gravitasi (gravitasi bumi)",
+        explanation: "Gaya gravitasi bumi menarik semua benda yang memiliki massa menuju pusat bumi."
+      },
+      {
+        num: 39,
+        kisiNum: "Isian 4",
+        type: "ISIAN",
+        elemen: "Sains",
+        materi: "Manfaat gaya",
+        indikator: "Murid mampu memberikan contoh pemanfaatan gaya gesek dalam kehidupan sehari-hari.",
+        level: "C2",
+        question: "Untuk memperkecil gaya gesek pada rantai sepeda atau engsel pintu agar tidak berdecit dan tidak cepat aus, biasanya diolesi dengan ....",
+        answerKeywords: ["pelumas", "oli", "minyak pelumas", "gemuk", "vaselin"],
+        displayAnswer: "pelumas / oli",
+        explanation: "Pemberian oli atau minyak pelumas melicinkan permukaan logam yang bergesekan sehingga gaya gesek berkurang."
+      },
+      {
+        num: 40,
+        kisiNum: "Isian 5",
+        type: "ISIAN",
+        elemen: "Sains",
+        materi: "Fotosintesis",
+        indikator: "Murid menyebutkan komponen utama yang dibutuhkan dalam proses fotosintesis.",
+        level: "C2",
+        question: "Gas di udara yang diserap tumbuhan melalui mulut daun (stomata) sebagai bahan utama proses fotosintesis adalah ....",
+        answerKeywords: ["karbon dioksida", "karbondioksida", "co2"],
+        displayAnswer: "karbon dioksida (CO₂)",
+        explanation: "Tumbuhan menyerap gas karbon dioksida (CO₂) dari udara dan air dari tanah untuk diolah menjadi makanan saat fotosintesis."
+      },
+      {
+        num: 41,
+        kisiNum: "Isian 6",
+        type: "ISIAN",
+        elemen: "Sosial",
+        materi: "Mengenal peta",
+        indikator: "Murid mampu menjelaskan komponen peta.",
+        level: "C2",
+        question: "Komponen peta yang menunjukkan perbandingan antara jarak pada peta dengan jarak sebenarnya di permukaan bumi disebut ....",
+        answerKeywords: ["skala", "skala peta"],
+        displayAnswer: "skala (skala peta)",
+        explanation: "Skala peta (misalnya 1 : 100.000) menyatakan perbandingan jarak pada gambar peta terhadap jarak sesungguhnya di lapangan."
+      },
+      {
+        num: 42,
+        kisiNum: "Isian 7",
+        type: "ISIAN",
+        elemen: "Sosial",
+        materi: "Musim dan iklim di Indonesia",
+        indikator: "Murid mampu memahami tentang iklim di Indonesia.",
+        level: "C2",
+        question: "Karena wilayah Indonesia terletak di sekitar garis khatulistiwa, maka Indonesia memiliki iklim ....",
+        answerKeywords: ["tropis", "iklim tropis"],
+        displayAnswer: "tropis",
+        explanation: "Wilayah yang berada di sekitar garis khatulistiwa (0° LU/LS) beriklim tropis karena mendapat sinar matahari sepanjang tahun."
+      },
+      {
+        num: 43,
+        kisiNum: "Isian 8",
+        type: "ISIAN",
+        elemen: "Sosial",
+        materi: "Musim dan iklim di Indonesia",
+        indikator: "Murid mampu memahami tentang iklim di Indonesia.",
+        level: "C2",
+        question: "Sebagai negara beriklim tropis, Indonesia hanya memiliki dua musim dalam setahun, yaitu musim hujan dan musim ....",
+        answerKeywords: ["kemarau", "musim kemarau", "panas"],
+        displayAnswer: "kemarau",
+        explanation: "Pergantian arah angin muson menyebabkan Indonesia mengalami dua musim utama, yaitu musim hujan dan musim kemarau."
+      },
+      {
+        num: 44,
+        kisiNum: "Isian 9",
+        type: "ISIAN",
+        elemen: "Sosial",
+        materi: "Musim dan iklim di Indonesia",
+        indikator: "Murid mampu memahami tentang iklim di Indonesia.",
+        level: "C2",
+        question: "Angin yang bertiup dari Benua Australia yang kering menuju Benua Asia pada bulan April hingga September dan menyebabkan musim kemarau di Indonesia disebut angin muson ....",
+        answerKeywords: ["timur", "muson timur", "angin muson timur", "tenggara"],
+        displayAnswer: "timur",
+        explanation: "Angin muson timur bertiup dari Benua Australia yang bersifat kering sehingga membawa sedikit uap air dan memicu musim kemarau."
+      },
+      {
+        num: 45,
+        kisiNum: "Isian 10",
+        type: "ISIAN",
+        elemen: "Sosial",
+        materi: "Musim dan iklim di Indonesia",
+        indikator: "Murid mengartikan definisi iklim / cuaca.",
+        level: "C2",
+        question: "Keadaan udara pada suatu wilayah yang sempit dalam jangka waktu yang singkat dan mudah berubah-ubah disebut ....",
+        answerKeywords: ["cuaca"],
+        displayAnswer: "cuaca",
+        explanation: "Cuaca adalah keadaan atmosfer/udara di suatu tempat tertentu yang sempit dalam kurun waktu yang singkat."
+      },
+
+      // ==================== BAGIAN IV: URAIAN (46 - 50 / Uraian 1 - 5) ====================
+      {
+        num: 46,
+        kisiNum: "Uraian 1",
+        type: "URAIAN",
+        elemen: "Sains",
+        materi: "Pemanfaatan perubahan energi",
+        indikator: "Murid mampu menjelaskan energi terbarukan.",
+        level: "C1",
+        question: "Jelaskan apa yang dimaksud dengan <strong>energi terbarukan</strong> dan sebutkan <strong>3 (tiga) contoh</strong> sumber energi terbarukan!",
+        rubricKeywords: ["alam", "habis", "berkelanjutan", "matahari", "air", "angin", "panas bumi", "biogas"],
+        displayAnswer: "Energi terbarukan adalah sumber energi yang berasal dari alam yang dapat diperbarui secara terus-menerus dan tidak akan habis meskipun digunakan terus-menerus.\nContohnya: energi matahari (surya), energi air, energi angin, energi panas bumi (geotermal), dan bioenergi/biogas.",
+        explanation: "Skor penuh (8 poin) diberikan apabila siswa menjelaskan pengertian energi terbarukan dengan tepat (4 poin) dan menyebutkan 3 contoh sumber energi terbarukan (4 poin)."
+      },
+      {
+        num: 47,
+        kisiNum: "Uraian 2",
+        type: "URAIAN",
+        elemen: "Sains",
+        materi: "Manfaat gaya",
+        indikator: "Memberikan contoh pemanfaatan gaya gesek dalam kehidupan sehari-hari untuk membantu pekerjaan manusia.",
+        level: "C2",
+        question: "Berikan <strong>3 (tiga) contoh pemanfaatan gaya gesek</strong> dalam kehidupan sehari-hari yang membantu aktivitas atau pekerjaan manusia!",
+        rubricKeywords: ["rem", "ban", "sepatu", "alas", "amplas", "pisau", "asah", "penghapus", "terpeleset", "berjalan"],
+        displayAnswer: "1. Pengereman pada sepeda, sepeda motor, atau mobil untuk memperlambat dan menghentikan laju kendaraan.\n2. Pembuatan alur pada ban kendaraan dan alas sepatu agar tidak mudah terpeleset saat berjalan di jalan licin.\n3. Mengasah pisau dengan batu asahan, mengamplas kayu agar halus, atau menghapus tulisan pensil dengan karet penghapus.",
+        explanation: "Skor penuh (8 poin) diberikan apabila siswa menuliskan 3 contoh pemanfaatan gaya gesek yang benar dan logis dalam kehidupan sehari-hari."
+      },
+      {
+        num: 48,
+        kisiNum: "Uraian 3",
+        type: "URAIAN",
+        elemen: "Sains",
+        materi: "Bentuk gaya",
+        indikator: "Murid memahami salah satu gaya / macam-macam gaya.",
+        level: "C1",
+        question: "Sebutkan <strong>3 (tiga) macam gaya</strong> yang kamu ketahui beserta masing-masing <strong>1 (satu) contoh penerapannya</strong> dalam kehidupan sehari-hari!",
+        rubricKeywords: ["otot", "gesek", "gravitasi", "magnet", "pegas", "listrik", "mendorong", "menarik", "jatuh", "ketapel"],
+        displayAnswer: "1. Gaya otot: mendorong meja, menarik timba air, atau menendang bola.\n2. Gaya gravitasi: buah mangga yang matang jatuh ke tanah.\n3. Gaya magnet: jarum kompas yang selalu menunjuk arah utara-selatan atau pintu kulkas yang menutup rapat.\n(Bisa juga: Gaya pegas pada ketapel/busur panah, Gaya gesek pada rem sepeda).",
+        explanation: "Skor penuh (8 poin) diberikan apabila siswa menyebutkan 3 jenis gaya yang berbeda lengkap dengan 1 contoh penerapan yang sesuai untuk masing-masing gaya."
+      },
+      {
+        num: 49,
+        kisiNum: "Uraian 4",
+        type: "URAIAN",
+        elemen: "Sosial",
+        materi: "Mengenal peta",
+        indikator: "Murid mampu menjelaskan komponen peta.",
+        level: "C2",
+        question: "Sebutkan dan jelaskan <strong>4 (empat) komponen penting</strong> yang harus ada pada sebuah peta agar mudah dibaca!",
+        rubricKeywords: ["judul", "skala", "legenda", "simbol", "arah", "orientasi", "inset", "garis", "astronomis"],
+        displayAnswer: "1. Judul Peta: menunjukkan isi dan nama wilayah yang digambarkan pada peta.\n2. Skala Peta: perbandingan jarak pada peta dengan jarak sebenarnya di permukaan bumi.\n3. Legenda: keterangan arti dari simbol-simbol yang terdapat di dalam peta.\n4. Orientasi (Petunjuk Arah): tanda panah mata angin untuk menunjukkan arah Utara, Selatan, Timur, dan Barat.\n(Bisa juga: Simbol peta, Garis astronomis, dan Inset peta).",
+        explanation: "Skor penuh (8 poin) diberikan apabila siswa menyebutkan 4 komponen peta disertai penjelasan fungsi masing-masing komponen (2 poin per komponen)."
+      },
+      {
+        num: 50,
+        kisiNum: "Uraian 5",
+        type: "URAIAN",
+        elemen: "Sosial",
+        materi: "Efek rumah kaca",
+        indikator: "Murid mampu menganalisis kegiatan yang dapat meningkatkan pemanasan global.",
+        level: "C4",
+        question: "Analisislah <strong>3 (tiga) aktivitas manusia</strong> dalam kehidupan sehari-hari yang dapat meningkatkan pemanasan global dan jelaskan <strong>cara mengatasinya</strong>!",
+        rubricKeywords: ["kendaraan", "asap", "pohon", "hutan", "reboisasi", "sampah", "plastik", "listrik", "hemat", "sepeda"],
+        displayAnswer: "1. Penggunaan kendaraan bermotor berbahan bakar fosil secara berlebihan → Cara mengatasinya: beralih menggunakan sepeda, berjalan kaki untuk jarak dekat, atau naik angkutan umum.\n2. Penebangan dan pembakaran hutan secara liar → Cara mengatasinya: melakukan reboisasi (penanaman kembali hutan yang gundul) dan tebang pilih.\n3. Pembakaran sampah plastik serta pemborosan energi listrik → Cara mengatasinya: melakukan daur ulang sampah (3R) dan menghemat pemakaian listrik di rumah.",
+        explanation: "Skor penuh (8 poin) diberikan apabila siswa mampu menganalisis 3 aktivitas penyebab pemanasan global beserta solusi pencegahan/pengatasannya."
+      }
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'asas_ipas_kls4_2026_2027_state';
+    const EXAM_DURATION_SECONDS = 90 * 60; // 90 menit = 5400 detik
+
+    let appState = {
+      status: 'start', // 'start' | 'exam' | 'result'
+      student: {
+        name: '',
+        className: '',
+        absen: ''
+      },
+      currentNum: 1,
+      viewMode: 'single', // 'single' | 'all'
+      answers: {}, // { 1: 1, 31: [0,2,3], 36: 'gerak', ... }
+      doubts: {}, // { 5: true }
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      finishTime: '',
+      manualUraianScores: {} // { 46: 8, ... }
+    };
+
+    let timerInterval = null;
+    let currentReviewFilter = 'all';
+
+    // =========================================================================
+    // INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.onload = function () {
+      loadStateFromStorage();
+      renderTeacherTables();
+
+      if (appState.status === 'exam' && appState.student.name) {
+        // Tampilkan banner lanjutkan sesi di layar awal
+        const banner = document.getElementById('resumeBanner');
+        const info = document.getElementById('resumeInfo');
+        const answeredCount = countAnsweredQuestions();
+        banner.classList.remove('hidden');
+        info.textContent = `Peserta: ${appState.student.name} (${appState.student.className} - Absen ${appState.student.absen}) • ${answeredCount}/50 soal telah dijawab.`;
+      } else if (appState.status === 'result' && appState.student.name) {
+        showResultScreen();
+      }
+    };
+
+    function saveStateToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Gagal menyimpan ke localStorage:', e);
+      }
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Gagal memuat dari localStorage:', e);
+      }
+    }
+
+    // =========================================================================
+    // NOTIFIKASI TOAST CUSTOM (NON-BLOCKING)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-maarif-800 text-white border-maarif-600',
+        warning: 'bg-amber-600 text-white border-amber-500',
+        error: 'bg-rose-700 text-white border-rose-500'
+      };
+      toast.className = `${colors[type] || colors.info} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // KONTROL MULAI & LANJUTKAN UJIAN
+    // =========================================================================
+    function startExam(event) {
+      event.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const className = document.getElementById('studentClass').value;
+      const absen = document.getElementById('studentAbsen').value.trim();
+
+      if (!name || !className || !absen) {
+        showToast('Mohon lengkapi Nama, Kelas, dan Nomor Absen terlebih dahulu.', 'warning');
+        return;
+      }
+
+      appState = {
+        status: 'exam',
+        student: { name, className, absen },
+        currentNum: 1,
+        viewMode: 'single',
+        answers: {},
+        doubts: {},
+        remainingSeconds: EXAM_DURATION_SECONDS,
+        finishTime: '',
+        manualUraianScores: {}
+      };
+
+      saveStateToStorage();
+      enterExamUI();
+      showToast(`Selamat mengerjakan, ${name}! Waktu ujian 90 menit dimulai.`, 'success');
+    }
+
+    function resumeSavedExam() {
+      enterExamUI();
+      showToast(`Melanjutkan sesi ujian ${appState.student.name}.`, 'info');
+    }
+
+    function clearSavedExam() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState.status = 'start';
+      appState.answers = {};
+      appState.doubts = {};
+      document.getElementById('resumeBanner').classList.add('hidden');
+      showToast('Data sesi sebelumnya telah dihapus.', 'info');
+    }
+
+    function enterExamUI() {
+      document.getElementById('screenStart').classList.add('hidden');
+      document.getElementById('screenResult').classList.add('hidden');
+      document.getElementById('screenExam').classList.remove('hidden');
+
+      const timerBox = document.getElementById('timerBox');
+      timerBox.classList.remove('hidden');
+      timerBox.classList.add('flex');
+
+      // Isi informasi siswa
+      document.getElementById('displayStudentName').textContent = appState.student.name;
+      document.getElementById('displayStudentClass').textContent = appState.student.className;
+      document.getElementById('displayStudentAbsen').textContent = appState.student.absen;
+
+      const initials = appState.student.name
+        .split(' ')
+        .slice(0, 2)
+        .map(w => w[0] ? w[0].toUpperCase() : '')
+        .join('');
+      document.getElementById('avatarInitials').textContent = initials || 'IV';
+
+      startTimer();
+      renderNumberGrid();
+      renderQuestionArea();
+      updateProgressUI();
+    }
+
+    // =========================================================================
+    // TIMER HITUNG MUNDUR 90 MENIT
+    // =========================================================================
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (appState.status !== 'exam') {
+          clearInterval(timerInterval);
+          return;
+        }
+        appState.remainingSeconds--;
+        if (appState.remainingSeconds <= 0) {
+          appState.remainingSeconds = 0;
+          updateTimerDisplay();
+          clearInterval(timerInterval);
+          showToast('Waktu pengerjaan 90 menit telah habis! Jawaban dikumpulkan otomatis.', 'warning');
+          finishExam();
+          return;
+        }
+        if (appState.remainingSeconds === 300) {
+          showToast('Perhatian: Sisa waktu pengerjaan tinggal 5 menit lagi!', 'warning');
+        }
+        updateTimerDisplay();
+        if (appState.remainingSeconds % 10 === 0) {
+          saveStateToStorage();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const hrs = Math.floor(appState.remainingSeconds / 3600);
+      const mins = Math.floor((appState.remainingSeconds % 3600) / 60);
+      const secs = appState.remainingSeconds % 60;
+      const formatted = [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
+      const el = document.getElementById('timerDisplay');
+      el.textContent = formatted;
+      if (appState.remainingSeconds <= 300) {
+        el.classList.remove('text-amber-300');
+        el.classList.add('text-rose-400');
+      }
+    }
+
+    // =========================================================================
+    // RENDER SOAL & INTERAKSI JAWABAN
+    // =========================================================================
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      saveStateToStorage();
+
+      const btnSingle = document.getElementById('btnModeSingle');
+      const btnAll = document.getElementById('btnModeAll');
+      const navControls = document.getElementById('singleNavControls');
+
+      if (mode === 'single') {
+        btnSingle.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-maarif-600 text-white transition cursor-pointer';
+        btnAll.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        navControls.classList.remove('hidden');
+      } else {
+        btnAll.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-maarif-600 text-white transition cursor-pointer';
+        btnSingle.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        navControls.classList.add('hidden');
+      }
+
+      renderQuestionArea();
+    }
+
+    function renderQuestionArea() {
+      const container = document.getElementById('questionContainer');
+      if (appState.viewMode === 'single') {
+        const q = QUESTIONS.find(item => item.num === appState.currentNum) || QUESTIONS[0];
+        container.innerHTML = buildQuestionCardHTML(q);
+        updateSingleNavButtons();
+      } else {
+        container.innerHTML = QUESTIONS.map(q => buildQuestionCardHTML(q, true)).join('');
+      }
+    }
+
+    function getSectionBannerInfo(type) {
+      switch (type) {
+        case 'PG':
+          return {
+            badge: 'Bagian I • Pilihan Ganda',
+            badgeClass: 'bg-emerald-100 text-maarif-800 border-emerald-200',
+            instruction: 'Pilihlah satu jawaban yang paling benar (A, B, C, atau D)!'
+          };
+        case 'PGK':
+          return {
+            badge: 'Bagian II • Pilihan Ganda Kompleks',
+            badgeClass: 'bg-teal-100 text-teal-800 border-teal-200',
+            instruction: 'Pilihlah lebih dari satu jawaban yang benar (centang kotak pilihan)!'
+          };
+        case 'ISIAN':
+          return {
+            badge: 'Bagian III • Isian Singkat',
+            badgeClass: 'bg-sky-100 text-sky-800 border-sky-200',
+            instruction: 'Isilah titik-titik di bawah ini dengan jawaban yang singkat dan tepat!'
+          };
+        case 'URAIAN':
+          return {
+            badge: 'Bagian IV • Uraian',
+            badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+            instruction: 'Jawablah pertanyaan berikut dengan jelas dan lengkap!'
+          };
+      }
+    }
+
+    function buildQuestionCardHTML(q, isAllMode = false) {
+      const info = getSectionBannerInfo(q.type);
+      const userAns = appState.answers[q.num];
+      const isDoubt = !!appState.doubts[q.num];
+
+      let inputHTML = '';
+
+      if (q.type === 'PG') {
+        const letters = ['A', 'B', 'C', 'D'];
+        inputHTML = `<div class="space-y-2.5 mt-4">` + q.options.map((opt, idx) => {
+          const isSelected = userAns === idx;
+          return `
+            <label onclick="selectPG(${q.num}, ${idx})" class="flex items-start gap-3.5 p-3.5 rounded-2xl border-2 transition cursor-pointer ${
+              isSelected
+                ? 'border-maarif-600 bg-maarif-50/80 shadow-sm'
+                : 'border-slate-200 hover:border-maarif-300 hover:bg-slate-50'
+            }">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-extrabold text-sm shrink-0 transition ${
+                isSelected
+                  ? 'bg-maarif-600 text-white'
+                  : 'bg-slate-100 text-slate-700'
+              }">
+                ${letters[idx]}
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 pt-1 leading-relaxed">${opt}</span>
+            </label>
+          `;
+        }).join('') + `</div>`;
+      } else if (q.type === 'PGK') {
+        const selectedArr = Array.isArray(userAns) ? userAns : [];
+        inputHTML = `<div class="space-y-2.5 mt-4">` + q.options.map((opt, idx) => {
+          const isChecked = selectedArr.includes(idx);
+          return `
+            <label onclick="togglePGK(${q.num}, ${idx})" class="flex items-start gap-3.5 p-3.5 rounded-2xl border-2 transition cursor-pointer ${
+              isChecked
+                ? 'border-teal-600 bg-teal-50/80 shadow-sm'
+                : 'border-slate-200 hover:border-teal-300 hover:bg-slate-50'
+            }">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center border-2 shrink-0 mt-0.5 transition ${
+                isChecked
+                  ? 'bg-teal-600 border-teal-600 text-white'
+                  : 'bg-white border-slate-300 text-transparent'
+              }">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7"></path>
+                </svg>
+              </span>
+              <span class="text-sm sm:text-base text-slate-800 leading-relaxed">${opt}</span>
+            </label>
+          `;
+        }).join('') + `</div>`;
+      } else if (q.type === 'ISIAN') {
+        const val = typeof userAns === 'string' ? userAns : '';
+        inputHTML = `
+          <div class="mt-4">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Jawaban Isian Singkat:</label>
+            <input
+              type="text"
+              value="${escapeHtml(val)}"
+              oninput="inputTextAnswer(${q.num}, this.value)"
+              placeholder="Ketik jawaban singkatmu di sini..."
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-sky-600 focus:ring-4 focus:ring-sky-500/15 outline-none text-sm sm:text-base font-semibold text-slate-900 transition"
+            />
+          </div>
+        `;
+      } else if (q.type === 'URAIAN') {
+        const val = typeof userAns === 'string' ? userAns : '';
+        inputHTML = `
+          <div class="mt-4">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Jawaban Uraian Lengkap:</label>
+            <textarea
+              rows="4"
+              oninput="inputTextAnswer(${q.num}, this.value)"
+              placeholder="Tuliskan penjelasan jawabanmu secara lengkap di sini..."
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-amber-600 focus:ring-4 focus:ring-amber-500/15 outline-none text-sm sm:text-base text-slate-900 leading-relaxed transition"
+            >${escapeHtml(val)}</textarea>
+          </div>
+        `;
+      }
+
+      const formattedQuestion = q.question.replace(/\n/g, '<br/>');
+
+      return `
+        <article id="q-card-${q.num}" class="bg-white rounded-3xl shadow-sm border ${isDoubt ? 'border-amber-400 ring-2 ring-amber-200' : 'border-slate-200'} p-5 sm:p-7 transition">
+          <!-- Header Kartu Soal -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-xl bg-maarif-800 text-white font-display font-extrabold text-sm">
+                Soal No. ${q.num}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${info.badgeClass}">
+                ${info.badge}
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
+                Elemen: ${q.elemen} &bull; ${q.level}
+              </span>
+              ${isAllMode ? `
+                <button onclick="toggleDoubtByNum(${q.num})" class="px-2.5 py-1 rounded-lg text-xs font-bold ${isDoubt ? 'bg-amber-400 text-slate-900' : 'bg-amber-50 text-amber-800 border border-amber-200'} cursor-pointer">
+                  ${isDoubt ? 'Ditandai Ragu' : 'Ragu?'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Petunjuk Singkat Tipe Soal -->
+          <p class="text-xs font-medium text-slate-500 mt-3 italic">${info.instruction}</p>
+
+          <!-- Teks Pertanyaan -->
+          <div class="mt-3 text-base sm:text-[17px] font-medium text-slate-900 leading-relaxed">
+            ${formattedQuestion}
+          </div>
+
+          <!-- Pilihan / Input Jawaban -->
+          ${inputHTML}
+        </article>
+      `;
+    }
+
+    function selectPG(num, optionIndex) {
+      appState.answers[num] = optionIndex;
+      saveStateToStorage();
+      renderQuestionArea();
+      renderNumberGrid();
+      updateProgressUI();
+    }
+
+    function togglePGK(num, optionIndex) {
+      let current = Array.isArray(appState.answers[num]) ? [...appState.answers[num]] : [];
+      if (current.includes(optionIndex)) {
+        current = current.filter(i => i !== optionIndex);
+      } else {
+        current.push(optionIndex);
+        current.sort((a, b) => a - b);
+      }
+      if (current.length === 0) {
+        delete appState.answers[num];
+      } else {
+        appState.answers[num] = current;
+      }
+      saveStateToStorage();
+      renderQuestionArea();
+      renderNumberGrid();
+      updateProgressUI();
+    }
+
+    function inputTextAnswer(num, value) {
+      if (value.trim() === '') {
+        delete appState.answers[num];
+      } else {
+        appState.answers[num] = value;
+      }
+      saveStateToStorage();
+      renderNumberGrid();
+      updateProgressUI();
+    }
+
+    function toggleDoubtCurrent() {
+      toggleDoubtByNum(appState.currentNum);
+    }
+
+    function toggleDoubtByNum(num) {
+      if (appState.doubts[num]) {
+        delete appState.doubts[num];
+      } else {
+        appState.doubts[num] = true;
+      }
+      saveStateToStorage();
+      renderQuestionArea();
+      renderNumberGrid();
+    }
+
+    function jumpToQuestion(num) {
+      appState.currentNum = num;
+      saveStateToStorage();
+      if (appState.viewMode === 'single') {
+        renderQuestionArea();
+        renderNumberGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(`q-card-${num}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function prevQuestion() {
+      if (appState.currentNum > 1) {
+        jumpToQuestion(appState.currentNum - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentNum < QUESTIONS.length) {
+        jumpToQuestion(appState.currentNum + 1);
+      }
+    }
+
+    function updateSingleNavButtons() {
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnDoubtLabel = document.getElementById('btnDoubtLabel');
+
+      btnPrev.disabled = appState.currentNum === 1;
+      btnNext.disabled = appState.currentNum === QUESTIONS.length;
+      btnDoubtLabel.textContent = appState.doubts[appState.currentNum] ? 'Hapus Tanda Ragu' : 'Ragu-Ragu';
+    }
+
+    function isQuestionAnswered(num) {
+      const ans = appState.answers[num];
+      if (ans === undefined || ans === null) return false;
+      if (Array.isArray(ans)) return ans.length > 0;
+      if (typeof ans === 'string') return ans.trim().length > 0;
+      return true;
+    }
+
+    function countAnsweredQuestions() {
+      return QUESTIONS.filter(q => isQuestionAnswered(q.num)).length;
+    }
+
+    function renderNumberGrid() {
+      const grid = document.getElementById('numberGrid');
+      grid.innerHTML = QUESTIONS.map(q => {
+        const answered = isQuestionAnswered(q.num);
+        const doubt = !!appState.doubts[q.num];
+        const isCurrent = appState.viewMode === 'single' && appState.currentNum === q.num;
+
+        let classes = 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100';
+        if (doubt) {
+          classes = 'bg-amber-400 border-amber-500 text-slate-950 font-extrabold';
+        } else if (answered) {
+          classes = 'bg-maarif-600 border-maarif-700 text-white font-bold';
+        }
+
+        if (isCurrent) {
+          classes += ' ring-2 ring-offset-1 ring-slate-900 scale-105';
+        }
+
+        return `
+          <button
+            onclick="jumpToQuestion(${q.num})"
+            class="h-9 rounded-xl border text-xs transition flex items-center justify-center cursor-pointer ${classes}"
+            title="Soal Nomor ${q.num} (${q.type})"
+          >
+            ${q.num}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateProgressUI() {
+      const count = countAnsweredQuestions();
+      const pct = Math.round((count / QUESTIONS.length) * 100);
+      document.getElementById('progressBadge').textContent = `${count} / 50 Dijawab`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // KONFIRMASI & PENILAIAN OTOMATIS (SCORING ENGINE)
+    // =========================================================================
+    function openSubmitConfirmModal() {
+      const answered = countAnsweredQuestions();
+      const unanswered = QUESTIONS.length - answered;
+      const doubtCount = Object.keys(appState.doubts).length;
+
+      let msg = `Kamu telah menjawab <strong>${answered} dari 50 soal</strong>.`;
+      if (unanswered > 0) {
+        msg += ` Masih ada <strong class="text-rose-600">${unanswered} soal yang belum dijawab</strong>.`;
+      }
+      if (doubtCount > 0) {
+        msg += ` Terdapat <strong class="text-amber-600">${doubtCount} soal bertanda ragu-ragu</strong>.`;
+      }
+      msg += ` Apakah kamu yakin ingin menyelesaikan ujian dan melihat hasil nilaimu?`;
+
+      document.getElementById('submitConfirmText').innerHTML = msg;
+      const modal = document.getElementById('submitConfirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSubmitConfirmModal() {
+      const modal = document.getElementById('submitConfirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function finishExam() {
+      closeSubmitConfirmModal();
+      if (timerInterval) clearInterval(timerInterval);
+
+      const now = new Date();
+      appState.finishTime = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+      appState.status = 'result';
+      saveStateToStorage();
+
+      showResultScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Ujian selesai! Berikut hasil penilaian Asesmen Sumatif Akhir Semester.', 'success');
+    }
+
+    /**
+     * Menghitung Skor Akhir Skala 0 - 100:
+     * - PG (No. 1-30): 30 x 1 poin = 30 poin
+     * - PGK (No. 31-35): 5 x 2 poin = 10 poin (proporsional jika sebagian benar, dikurangi pilihan salah)
+     * - Isian (No. 36-45): 10 x 2 poin = 20 poin (pencocokan kata kunci fleksibel)
+     * - Uraian (No. 46-50): 5 x 8 poin = 40 poin (otomatis berbasis kata kunci rubrik atau override manual guru)
+     */
+    function calculateScores() {
+      let pgScore = 0;
+      let pgCorrectCount = 0;
+
+      let pgkScore = 0;
+      let pgkPerfectCount = 0;
+
+      let isianScore = 0;
+      let isianCorrectCount = 0;
+
+      let uraianScore = 0;
+
+      const perQuestionResult = {};
+
+      QUESTIONS.forEach(q => {
+        const ans = appState.answers[q.num];
+
+        if (q.type === 'PG') {
+          const isCorrect = ans === q.answer;
+          const pts = isCorrect ? 1 : 0;
+          pgScore += pts;
+          if (isCorrect) pgCorrectCount++;
+          perQuestionResult[q.num] = { isCorrect, score: pts, maxScore: 1 };
+        } else if (q.type === 'PGK') {
+          const userArr = Array.isArray(ans) ? ans : [];
+          const correctArr = q.answer;
+          let matched = 0;
+          let wrongPicked = 0;
+
+          userArr.forEach(idx => {
+            if (correctArr.includes(idx)) matched++;
+            else wrongPicked++;
+          });
+
+          // Skor proporsional: (benar - salah) / total kunci * 2, minimal 0
+          const rawRatio = Math.max(0, (matched - wrongPicked) / correctArr.length);
+          const pts = Math.round(rawRatio * 2 * 10) / 10; // pembulatan 1 desimal
+          pgkScore += pts;
+          const isPerfect = matched === correctArr.length && wrongPicked === 0;
+          if (isPerfect) pgkPerfectCount++;
+          perQuestionResult[q.num] = { isCorrect: isPerfect, score: pts, maxScore: 2 };
+        } else if (q.type === 'ISIAN') {
+          const cleanUser = (typeof ans === 'string' ? ans : '')
+            .toLowerCase()
+            .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+          const isCorrect = cleanUser.length > 0 && q.answerKeywords.some(kw => {
+            const cleanKw = kw.toLowerCase().trim();
+            return cleanUser === cleanKw || cleanUser.includes(cleanKw);
+          });
+
+          const pts = isCorrect ? 2 : 0;
+          isianScore += pts;
+          if (isCorrect) isianCorrectCount++;
+          perQuestionResult[q.num] = { isCorrect, score: pts, maxScore: 2 };
+        } else if (q.type === 'URAIAN') {
+          // Cek apakah guru sudah melakukan koreksi manual
+          if (appState.manualUraianScores && appState.manualUraianScores[q.num] !== undefined) {
+            const manualPts = Number(appState.manualUraianScores[q.num]);
+            uraianScore += manualPts;
+            perQuestionResult[q.num] = {
+              isCorrect: manualPts >= 6,
+              score: manualPts,
+              maxScore: 8,
+              isManual: true
+            };
+          } else {
+            // Penilaian otomatis berbasis kecocokan kata kunci rubrik + kelengkapan kalimat
+            const cleanUser = (typeof ans === 'string' ? ans : '').toLowerCase().trim();
+            let autoPts = 0;
+            if (cleanUser.length >= 8) {
+              let hitCount = 0;
+              q.rubricKeywords.forEach(kw => {
+                if (cleanUser.includes(kw.toLowerCase())) hitCount++;
+              });
+              if (hitCount >= 4) autoPts = 8;
+              else if (hitCount === 3) autoPts = 7;
+              else if (hitCount === 2) autoPts = 5;
+              else if (hitCount === 1) autoPts = 3;
+              else autoPts = 2; // Usaha menjawab meskipun kata kunci belum tepat
+            }
+            uraianScore += autoPts;
+            perQuestionResult[q.num] = {
+              isCorrect: autoPts >= 6,
+              score: autoPts,
+              maxScore: 8,
+              isManual: false
+            };
+          }
+        }
+      });
+
+      pgkScore = Math.round(pgkScore * 10) / 10;
+      const totalScore = Math.round((pgScore + pgkScore + isianScore + uraianScore) * 10) / 10;
+
+      return {
+        pgScore,
+        pgCorrectCount,
+        pgkScore,
+        pgkPerfectCount,
+        isianScore,
+        isianCorrectCount,
+        uraianScore,
+        totalScore,
+        perQuestionResult
+      };
+    }
+
+    function showResultScreen() {
+      document.getElementById('screenStart').classList.add('hidden');
+      document.getElementById('screenExam').classList.add('hidden');
+      document.getElementById('timerBox').classList.add('hidden');
+      document.getElementById('screenResult').classList.remove('hidden');
+
+      const res = calculateScores();
+
+      document.getElementById('resStudentName').textContent = appState.student.name;
+      document.getElementById('resStudentClass').textContent = appState.student.className;
+      document.getElementById('resStudentAbsen').textContent = appState.student.absen;
+      document.getElementById('resFinishTime').textContent = appState.finishTime || '-';
+
+      document.getElementById('resTotalScore').textContent = res.totalScore;
+      document.getElementById('scorePG').textContent = res.pgScore;
+      document.getElementById('detailPG').textContent = `${res.pgCorrectCount} benar dari 30 soal`;
+
+      document.getElementById('scorePGK').textContent = res.pgkScore;
+      document.getElementById('detailPGK').textContent = `${res.pgkPerfectCount} tepat penuh dari 5 soal`;
+
+      document.getElementById('scoreIsian').textContent = res.isianScore;
+      document.getElementById('detailIsian').textContent = `${res.isianCorrectCount} benar dari 10 soal`;
+
+      document.getElementById('scoreUraian').textContent = res.uraianScore;
+
+      // Tentukan Predikat
+      let predikat = 'Perlu Bimbingan';
+      let badgeClass = 'bg-rose-400 text-rose-950';
+      if (res.totalScore >= 86) {
+        predikat = 'Sangat Baik (A)';
+        badgeClass = 'bg-amber-300 text-maarif-950';
+      } else if (res.totalScore >= 75) {
+        predikat = 'Baik (B)';
+        badgeClass = 'bg-emerald-300 text-maarif-950';
+      } else if (res.totalScore >= 60) {
+        predikat = 'Cukup (C)';
+        badgeClass = 'bg-sky-300 text-sky-950';
+      }
+
+      const badgeEl = document.getElementById('resPredicateBadge');
+      badgeEl.textContent = predikat;
+      badgeEl.className = `mt-1 inline-block px-3 py-1 rounded-xl font-extrabold text-sm ${badgeClass}`;
+
+      document.getElementById('resSummaryCount').textContent =
+        `PG: ${res.pgCorrectCount}/30 • PGK: ${res.pgkPerfectCount}/5 • Isian: ${res.isianCorrectCount}/10`;
+
+      renderReviewList(res.perQuestionResult);
+    }
+
+    function filterReview(filterType) {
+      currentReviewFilter = filterType;
+      ['all', 'wrong', 'uraian'].forEach(f => {
+        const btn = document.getElementById(`revFilter${f.charAt(0).toUpperCase() + f.slice(1)}`);
+        if (f === filterType) {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-maarif-600 text-white cursor-pointer';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        }
+      });
+      const res = calculateScores();
+      renderReviewList(res.perQuestionResult);
+    }
+
+    function updateManualUraianScore(num, val) {
+      let score = Math.max(0, Math.min(8, Number(val) || 0));
+      appState.manualUraianScores[num] = score;
+      saveStateToStorage();
+      showResultScreen();
+      showToast(`Skor Uraian No. ${num} diperbarui menjadi ${score}/8 poin.`, 'success');
+    }
+
+    function renderReviewList(perQuestionResult) {
+      const container = document.getElementById('reviewContainer');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const filtered = QUESTIONS.filter(q => {
+        const r = perQuestionResult[q.num];
+        if (currentReviewFilter === 'wrong') return !r.isCorrect;
+        if (currentReviewFilter === 'uraian') return q.type === 'URAIAN';
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-sm text-slate-500 bg-slate-50 rounded-2xl">Tidak ada soal pada kategori filter ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        const r = perQuestionResult[q.num];
+        const userAns = appState.answers[q.num];
+
+        let userDisplay = '<span class="italic text-slate-400">Tidak dijawab</span>';
+        let keyDisplay = '';
+
+        if (q.type === 'PG') {
+          if (userAns !== undefined) {
+            userDisplay = `<strong>${letters[userAns]}.</strong> ${q.options[userAns]}`;
+          }
+          keyDisplay = `<strong>${letters[q.answer]}.</strong> ${q.options[q.answer]}`;
+        } else if (q.type === 'PGK') {
+          if (Array.isArray(userAns) && userAns.length > 0) {
+            userDisplay = userAns.map(i => `• ${q.options[i]}`).join('<br/>');
+          }
+          keyDisplay = q.answer.map(i => `• ${q.options[i]}`).join('<br/>');
+        } else if (q.type === 'ISIAN') {
+          if (typeof userAns === 'string' && userAns.trim() !== '') {
+            userDisplay = escapeHtml(userAns);
+          }
+          keyDisplay = q.displayAnswer;
+        } else if (q.type === 'URAIAN') {
+          if (typeof userAns === 'string' && userAns.trim() !== '') {
+            userDisplay = escapeHtml(userAns).replace(/\n/g, '<br/>');
+          }
+          keyDisplay = q.displayAnswer.replace(/\n/g, '<br/>');
+        }
+
+        const statusBadge = r.isCorrect
+          ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-maarif-800 text-xs font-extrabold">Tepat (+${r.score}/${r.maxScore})</span>`
+          : `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">Skor: +${r.score}/${r.maxScore}</span>`;
+
+        const manualControl = q.type === 'URAIAN' ? `
+          <div class="mt-3 pt-3 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-2 no-print">
+            <span class="text-xs font-bold text-amber-900">
+              Koreksi Manual Guru (0 &ndash; 8 Poin):
+            </span>
+            <div class="flex items-center gap-2">
+              <input
+                type="number"
+                min="0"
+                max="8"
+                step="1"
+                value="${r.score}"
+                onchange="updateManualUraianScore(${q.num}, this.value)"
+                class="w-20 px-2.5 py-1 rounded-lg border border-amber-400 bg-white text-sm font-extrabold text-slate-900 text-center"
+              />
+              <span class="text-xs text-slate-600">/ 8 Poin</span>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <div class="p-5 rounded-2xl border ${r.isCorrect ? 'border-emerald-200 bg-emerald-50/25' : 'border-slate-200 bg-white'} print-break-inside">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-extrabold">No. ${q.num}</span>
+                <span class="text-xs font-bold text-slate-500">${q.kisiNum} &bull; ${q.elemen} (${q.materi}) &bull; ${q.level}</span>
+              </div>
+              ${statusBadge}
+            </div>
+
+            <p class="text-sm font-semibold text-slate-900 leading-relaxed mb-3">
+              ${q.question.replace(/\n/g, '<br/>')}
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Jawaban Peserta Didik:</div>
+                <div class="text-slate-800 leading-relaxed">${userDisplay}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="text-[11px] font-bold uppercase text-maarif-800 mb-1">Kunci / Pedoman Jawaban:</div>
+                <div class="text-maarif-950 font-medium leading-relaxed">${keyDisplay}</div>
+              </div>
+            </div>
+
+            <div class="mt-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-amber-900">Pembahasan:</strong> ${q.explanation}
+              ${manualControl}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function restartExam() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        status: 'start',
+        student: { name: '', className: '', absen: '' },
+        currentNum: 1,
+        viewMode: 'single',
+        answers: {},
+        doubts: {},
+        remainingSeconds: EXAM_DURATION_SECONDS,
+        finishTime: '',
+        manualUraianScores: {}
+      };
+      document.getElementById('screenResult').classList.add('hidden');
+      document.getElementById('screenExam').classList.add('hidden');
+      document.getElementById('screenStart').classList.remove('hidden');
+      document.getElementById('resumeBanner').classList.add('hidden');
+      document.getElementById('formIdentity').reset();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // EKSPOR HASIL KE CSV / EXCEL
+    // =========================================================================
+    function downloadResultCSV() {
+      const res = calculateScores();
+      const rows = [
+        ['LAPORAN HASIL ASESMEN SUMATIF AKHIR SEMESTER GASAL TA 2026/2027'],
+        ['Satuan Pendidikan', 'Madrasah Ibtidaiyah (LP Ma\'arif NU Kab. Kudus)'],
+        ['Mata Pelajaran', 'IPAS Kelas IV (Empat)'],
+        ['Nama Peserta Didik', appState.student.name],
+        ['Kelas', appState.student.className],
+        ['Nomor Absen', appState.student.absen],
+        ['Waktu Selesai', appState.finishTime],
+        ['Skor Pilihan Ganda (Maks 30)', res.pgScore],
+        ['Skor PG Kompleks (Maks 10)', res.pgkScore],
+        ['Skor Isian Singkat (Maks 20)', res.isianScore],
+        ['Skor Uraian (Maks 40)', res.uraianScore],
+        ['NILAI AKHIR (Skala 100)', res.totalScore],
+        [],
+        ['No Soal', 'Bentuk', 'Elemen', 'Materi', 'Level', 'Skor Diperoleh', 'Skor Maksimal']
+      ];
+
+      QUESTIONS.forEach(q => {
+        const r = res.perQuestionResult[q.num];
+        rows.push([q.num, q.kisiNum, q.elemen, q.materi, q.level, r.score, r.maxScore]);
+      });
+
+      const csvContent = 'data:text/csv;charset=utf-8,' +
+        rows.map(e => e.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      const safeName = appState.student.name.replace(/[^a-zA-Z0-9]/g, '_');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `Hasil_ASAS_IPAS_Kls4_${safeName}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('File rekap nilai CSV berhasil diunduh.', 'success');
+    }
+
+    // =========================================================================
+    // MODAL MODE GURU: KISI-KISI, KUNCI & PRATINJAU CETAK NASKAH
+    // =========================================================================
+    function toggleTeacherModal() {
+      const modal = document.getElementById('teacherModal');
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function switchTeacherTab(tab) {
+      const tabKisi = document.getElementById('tabKisiKisi');
+      const tabNaskah = document.getElementById('tabNaskah');
+      const contentKisi = document.getElementById('teacherContentKisiKisi');
+      const contentNaskah = document.getElementById('teacherContentNaskah');
+
+      if (tab === 'kisikisi') {
+        tabKisi.className = 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-white text-maarif-800 border-t border-x border-slate-200 -mb-px cursor-pointer';
+        tabNaskah.className = 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+        contentKisi.classList.remove('hidden');
+        contentNaskah.classList.add('hidden');
+      } else {
+        tabNaskah.className = 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-white text-maarif-800 border-t border-x border-slate-200 -mb-px cursor-pointer';
+        tabKisi.className = 'px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+        contentNaskah.classList.remove('hidden');
+        contentKisi.classList.add('hidden');
+      }
+    }
+
+    function renderTeacherTables() {
+      const tbody = document.getElementById('kisiKisiTableBody');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      tbody.innerHTML = QUESTIONS.map(q => {
+        let keyText = '';
+        if (q.type === 'PG') {
+          keyText = `<strong>${letters[q.answer]}.</strong> ${q.options[q.answer]}`;
+        } else if (q.type === 'PGK') {
+          keyText = q.answer.map(i => `• ${q.options[i]}`).join('<br/>');
+        } else {
+          keyText = q.displayAnswer.replace(/\n/g, '<br/>');
+        }
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 border border-slate-200 text-center font-bold">${q.num}</td>
+            <td class="p-2.5 border border-slate-200 font-semibold text-maarif-800">${q.kisiNum}</td>
+            <td class="p-2.5 border border-slate-200">${q.elemen}</td>
+            <td class="p-2.5 border border-slate-200 font-medium">${q.materi}</td>
+            <td class="p-2.5 border border-slate-200 text-slate-700">${q.indikator}</td>
+            <td class="p-2.5 border border-slate-200 text-center font-bold">${q.level}</td>
+            <td class="p-2.5 border border-slate-200 bg-emerald-50/50 text-slate-900">${keyText}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Render Naskah Soal Lengkap untuk Cetak
+      const paperBody = document.getElementById('printablePaperBody');
+      let currentSection = '';
+      let html = '';
+
+      QUESTIONS.forEach(q => {
+        if (q.type !== currentSection) {
+          currentSection = q.type;
+          const titles = {
+            PG: 'I. Berilah tanda silang (X) pada huruf A, B, C, atau D pada jawaban yang paling benar!',
+            PGK: 'II. Pilihan Ganda Kompleks: Berilah tanda centang (✓) pada lebih dari satu jawaban yang benar!',
+            ISIAN: 'III. Isilah titik-titik di bawah ini dengan jawaban yang tepat!',
+            URAIAN: 'IV. Jawablah pertanyaan-pertanyaan berikut dengan jelas dan lengkap!'
+          };
+          html += `<h5 class="font-display font-extrabold text-sm sm:text-base text-slate-900 pt-4 pb-1 border-b border-slate-300">${titles[q.type]}</h5>`;
+        }
+
+        let optsHtml = '';
+        if (q.type === 'PG') {
+          optsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1 pl-6 mt-1.5 text-xs sm:text-sm">` +
+            q.options.map((o, i) => `<div><strong>${letters[i]}.</strong> ${o}</div>`).join('') +
+            `</div>`;
+        } else if (q.type === 'PGK') {
+          optsHtml = `<div class="space-y-1 pl-6 mt-1.5 text-xs sm:text-sm">` +
+            q.options.map(o => `<div>&#9744; ${o}</div>`).join('') +
+            `</div>`;
+        } else if (q.type === 'URAIAN') {
+          optsHtml = `<div class="pl-6 mt-2 space-y-2"><div class="border-b border-dotted border-slate-400 h-4"></div><div class="border-b border-dotted border-slate-400 h-4"></div></div>`;
+        }
+
+        html += `
+          <div class="print-break-inside py-1">
+            <div class="flex items-start gap-2">
+              <span class="font-bold w-6 shrink-0">${q.num}.</span>
+              <div class="flex-1">${q.question.replace(/\n/g, '<br/>')}</div>
+            </div>
+            ${optsHtml}
+          </div>
+        `;
+      });
+
+      paperBody.innerHTML = html;
+    }
+
+    function printFullPaper() {
+      switchTeacherTab('naskah');
+      setTimeout(() => window.print(), 200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
